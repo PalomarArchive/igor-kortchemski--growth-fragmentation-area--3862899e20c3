@@ -241,7 +241,7 @@ All dates are 2026.
   decisions and the provisional approvals on 21 December.
 - **Seals, corrections and final review.** Claude Sonnet auditors re-audited the proofs of the main
   results as they were completed. An independent Claude Sonnet audit against the published version
-  confirmed the four corrections. A final fidelity review of each entry, then larger, passed on 22 December.
+  confirmed the four corrections. A final fidelity review of each of the three entries, covering every statement they then compared (a superset of the present ones), passed on 22 December.
 
 The kernel checked every proof. No human line-by-line review of the proofs is claimed.
 
@@ -252,23 +252,22 @@ use, importing only Mathlib. Their `sorry`s are deliberate, since a Challenge on
 Palomar entries compare the main results only: A, `theorem1_1` and `theorem1_2`; B, `theorem4_1`,
 `corollary4_2` and `corollary4_5`; C, `existsCanonicalMeasure` and `proposition4_7`.
 
-The checks below were run on 22 December 2026 on the first public commit, `6202456`, when the
-entries compared more declarations (A 9, B 5, C 4, including the results now marked "—"). The entries were reduced afterwards, so the checks that concern an entry
-are to be run on the current commit; they are listed as such.
+The checks below were run on 22 December 2026. Later commits change documentation only.
 
-- **Statements frozen:** on the sources of the first public commit, the frozen files (definitions,
-  statements, `Results.lean`, Challenges and Comparator configurations) were checked byte for byte
-  against the last freeze record. The reduction of the Challenges and Comparator configurations came
-  after, and removed declarations only.
-- **Axioms:** on the same sources, each of the 18 theorems uses only `propext`, `Classical.choice`
-  and `Quot.sound`. The 18 theorems stay in the library, so the CI checks them on every commit.
+- **Statements frozen:** on commit `5433857`, the frozen files (definitions, statements,
+  `Results.lean`, Challenges and Comparator configurations) and the Lake configuration are identical
+  byte for byte to the last freeze record. The reduction of the Challenges and Comparator
+  configurations to the main results removed declarations only; the declarations they keep are
+  unchanged.
+- **Axioms:** each of the 18 theorems uses only `propext`, `Classical.choice` and `Quot.sound`; the
+  CI checks this on every commit.
 - **Local Comparator:** `scripts/local_compare.py`, run for each configuration, also replays the
-  Solution in `leanchecker` and NanoDa. On the sources of the first public commit, for the earlier
-  entries, statements and reachable constants matched, only permitted axioms were used, and both
-  kernel replays accepted the Solution. To be run on the current commit for the reduced entries.
-- **CI:** the build and axiom workflow passed on commit `6202456`. To be run on the current commit.
+  Solution in `leanchecker` and NanoDa. For the three reduced entries, run on the development sources
+  (same Lean code as this repository, comments aside), statements and reachable constants match,
+  only permitted axioms are used, and both kernel replays accept the Solution.
+- **CI:** the build and axiom workflow passed on commit `5433857`.
 - **Official preflight:** Palomar's full mechanical preflight (`.github/workflows/palomar.yml`,
-  pipeline `d066dab`, mode `full`, profile `palomar-standard-v1`) passed on commit `6202456` for each
-  of the three earlier entries ([A](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/50943651528), [B](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/50943664366), [C](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/50943676452)): no errors, Comparator match with only the permitted
-  axioms, con-ron and NanoDa accept. It is the submitter's check, distinct from Palomar's own
-  verification of a submitted commit. To be run on this commit for the reduced entries.
+  pipeline `d066dab`, mode `full`, profile `palomar-standard-v1`) passed on commit `5433857` for each
+  of the three entries ([A](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/51020488361), [B](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/51020504912), [C](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/51020520387)): no errors, Comparator match with only the permitted axioms, con-ron and
+  NanoDa accept. It is the submitter's check, distinct from Palomar's own verification of a
+  submitted commit.

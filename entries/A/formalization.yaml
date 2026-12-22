@@ -166,12 +166,9 @@ review:
     review of the proofs is claimed. Checks of this entry: the local
     Comparator, leanchecker and NanoDa run of comparator/A.json, CI and
     Palomar's official full preflight of this entry (pipeline d066dab)
-    passed on 22 December 2026 on the earlier commits 6202456 and
-    2746c0a, when the entry compared 9 declarations, Theorems 1.1 and
-    1.2, Lemmas 3.1 to 3.5 and Corollaries 3.6 and 3.7. The entry was
-    reduced afterwards to the declarations listed in comparator/A.json;
-    the local Comparator run, CI and the Palomar preflight are to be run
-    on this commit.
+    passed on 22 December 2026 on commit 5433857 (the local
+    comparison on the development sources, with the same Lean code).
+    Later commits change documentation only.
 alignment:
   namespace: GrowthFragmentationArea
   statements:

@@ -5,8 +5,7 @@
 The CI badge shows the build of the current `main`: the library, the three Challenges and their
 Solutions, and the axioms of the 18 theorems. On 22 December 2026, the full preflight of
 [Palomar](https://github.com/PalomarRegistry), a registry of Lean formalizations, passed on commit
-`6202456` for the earlier, larger entries ([A](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/50943651528), [B](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/50943664366), [C](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/50943676452)). The entries were then reduced to the main
-results, and their checks are to be run on the current commit. Details are in the
+`5433857` for all three entries: [A](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/51020488361), [B](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/51020504912), [C](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/51020520387). Later commits change documentation only. Details are in the
 [report](FORMALIZATION_REPORT.md#verification).
 
 This is a Lean 4 and Mathlib formalization of *On conditioning a self-similar growth-fragmentation
@@ -82,8 +81,7 @@ extension. See the [report](FORMALIZATION_REPORT.md#proofs-and-their-relation-to
 [GrowthFragmentationAreaChallenge/C.lean](GrowthFragmentationAreaChallenge/C.lean), restate with
 Mathlib alone, including every definition they use, the results compared in entries A (Theorems 1.1
 and 1.2), B (Theorem 4.1, Corollaries 4.2 and 4.5) and C (`existsCanonicalMeasure`, Proposition 4.7).
-The others are covered by the build and the CI axiom check. The comparisons recorded under
-[Verify](#verify) predate the reduction. Not formalized: the remarks of the paper.
+The others are covered by the build and the CI axiom check. Not formalized: the remarks of the paper.
 
 ## Where to start
 
@@ -132,10 +130,10 @@ not an official Palomar report. The
 the 18 theorems; it does not run the comparison.
 
 Palomar's official full preflight (manual [Palomar workflow](.github/workflows/palomar.yml)) passed
-on commit `6202456` on 22 December 2026 for the earlier, larger entries, as did the local comparison.
-The entries were then reduced to the main results: the preflight, the local comparison and the CI
-run are to be run on the current commit. The preflight is the submitter's check, not Palomar's own
-verification of a submitted commit.
+on commit `5433857` on 22 December 2026 for entries [A](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/51020488361), [B](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/51020504912), [C](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/51020520387): Lean and con-ron accept
+every declaration, NanoDa accepts, and the Comparator check passes. The CI run on `5433857` passed
+the same day. The preflight is the submitter's check, not Palomar's own verification of a
+submitted commit.
 
 ## How it was made
 
