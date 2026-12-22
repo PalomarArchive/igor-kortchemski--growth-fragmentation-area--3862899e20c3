@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: >-
+  To cite the formalization, cite this repository and identify the commit used;
+  to cite the mathematics, cite the paper listed under references.
+title: "On conditioning a self-similar growth-fragmentation by its intrinsic area: Lean formalization"
+type: software
+authors:
+  - family-names: Kortchemski
+    given-names: Igor
+repository-code: https://github.com/igor-kortchemski/growth-fragmentation-area
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - growth-fragmentation
+  - self-similar Markov processes
+  - intrinsic area
+  - smoothing transform
+  - branching processes
+abstract: >-
+  Lean 4 formalization of "On conditioning a self-similar growth-fragmentation by
+  its intrinsic area" by Jean Bertoin, Nicolas Curien and Igor Kortchemski (Ann.
+  Inst. H. Poincare Probab. Statist. 57 (2021), no. 2). All 16 numbered results
+  of the paper are stated and proved, with two companion statements on the
+  canonical measure and the corrections that the report records, and without
+  assuming any result cited by the paper. The main results are the smooth
+  positive density of the intrinsic area and its local tail, the density
+  martingales and the conditional laws given the intrinsic area, their limit as
+  the area tends to infinity, and the intrinsic area under the canonical measure.
+  The proofs use only the axioms propext, Classical.choice and Quot.sound.
+  Produced with AI assistance; the Lean kernel checks the proofs.
+references:
+  - type: article
+    title: "On conditioning a self-similar growth-fragmentation by its intrinsic area"
+    authors:
+      - family-names: Bertoin
+        given-names: Jean
+      - family-names: Curien
+        given-names: Nicolas
+      - family-names: Kortchemski
+        given-names: Igor
+    journal: "Annales de l'Institut Henri Poincaré, Probabilités et Statistiques"
+    volume: 57
+    issue: "2"
+    year: 2021
+    start: 1136
+    end: 1156
+    doi: 10.1214/20-AIHP1110
+    url: https://doi.org/10.1214/20-AIHP1110

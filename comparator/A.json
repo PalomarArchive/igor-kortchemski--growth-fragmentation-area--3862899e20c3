@@ -1,0 +1,21 @@
+{
+  "challenge_module": "GrowthFragmentationAreaChallenge.A",
+  "solution_module": "GrowthFragmentationAreaSolution.A",
+  "theorem_names": [
+    "GrowthFragmentationArea.theorem1_1",
+    "GrowthFragmentationArea.theorem1_2",
+    "GrowthFragmentationArea.lemma3_1",
+    "GrowthFragmentationArea.lemma3_2",
+    "GrowthFragmentationArea.lemma3_3",
+    "GrowthFragmentationArea.lemma3_4",
+    "GrowthFragmentationArea.lemma3_5",
+    "GrowthFragmentationArea.corollary3_6",
+    "GrowthFragmentationArea.corollary3_7"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

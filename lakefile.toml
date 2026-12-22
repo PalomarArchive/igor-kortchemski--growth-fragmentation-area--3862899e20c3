@@ -1,0 +1,31 @@
+name = "growthFragmentationArea"
+version = "0.1.0"
+defaultTargets = ["GrowthFragmentationArea"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+# Mathlib v4.35.0 (the pin of growth-fragmentation-martingales)
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[require]]
+name = "growthFragmentationMartingales"
+# arXiv:1605.00581 library, public repository pinned to a full commit (decision D2)
+git = "https://github.com/igor-kortchemski/growth-fragmentation-martingales"
+rev = "24a558e1af69858cce89df74809eee0dd562c481"
+
+[[lean_lib]]
+name = "GrowthFragmentationArea"
+
+# The Palomar interfaces: one Challenge and one Solution module per entry (A to C).
+[[lean_lib]]
+name = "GrowthFragmentationAreaChallenge"
+roots = ["GrowthFragmentationAreaChallenge.A", "GrowthFragmentationAreaChallenge.B", "GrowthFragmentationAreaChallenge.C"]
+
+[[lean_lib]]
+name = "GrowthFragmentationAreaSolution"
+roots = ["GrowthFragmentationAreaSolution.A", "GrowthFragmentationAreaSolution.B", "GrowthFragmentationAreaSolution.C"]

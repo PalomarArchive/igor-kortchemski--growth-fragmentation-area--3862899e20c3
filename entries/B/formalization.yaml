@@ -1,0 +1,243 @@
+# Metadata of the formalization, schema v0.4. Palomar entry B of three (comparator/B.json).
+version: "v0.4"
+project:
+  name: "On conditioning a self-similar growth-fragmentation by its intrinsic area"
+  description: >-
+    Lean 4 formalization of "On conditioning a self-similar
+    growth-fragmentation by its intrinsic area" by Jean Bertoin, Nicolas
+    Curien and Igor Kortchemski (Ann. Inst. H. Poincare Probab. Statist.
+    57 (2021), no. 2), which proves all 16 numbered results of the paper,
+    self-contained, with two companion statements on the canonical
+    measure. This entry, B of three, compares Theorem 4.1, Corollary 4.2,
+    Lemma 4.3 and Corollaries 4.4 and 4.5. Setting: characteristics
+    (sigma^2, d, Lambda) of a Levy process; Psi(q) = sigma^2 q^2/2 + d q +
+    integral of (e^{qy} - 1 + q(1 - e^y)) Lambda(dy) and kappa(q) = Psi(q)
+    + integral over y < 0 of (1 - e^y)^q Lambda(dy), with values in
+    (-infinity, infinity]. Standing assumptions (IsStanding, those of
+    Section 2 of the paper): no killing, Lambda carried by (-infinity, 0)
+    with infinite total mass, 0 < omega- < omega+, kappa(omega-) =
+    kappa(omega+) = 0, kappa has a finite right derivative at omega-, and
+    kappa(omega+ + eps) < infinity for some eps > 0; they are hypotheses
+    of every statement, as in the paper, and are not shown satisfiable in
+    Lean. The cell process of index alpha (any real number unless stated)
+    started from x > 0 is the Lamperti transform of the Levy process; the
+    growth-fragmentation is built from a cell system with independent
+    drivers indexed by the Ulam tree, each daughter born at a negative
+    jump of its mother with the size of the jump (jumps ranked by
+    decreasing size, then decreasing time), and every statement holds for
+    every such cell system on every probability space. The intrinsic area
+    A is the limit of the sums of X_u(0)^{omega-} over the generations;
+    P_1 is the law of the system started from 1; c is any constant with
+    P_1(A > r) ~ c r^{-omega+/omega-}, which exists, is positive and is
+    unique (Theorem 1.2); omega_Delta = omega+ - omega-. Densities are
+    derivatives of distribution functions. Phi-(q) = kappa(omega- + q) and
+    Phi+(q) = kappa(omega+ + q) for q >= 0; cm, cp are any characteristics
+    with these exponents, and eta-, eta+ Levy processes with them. A
+    marked sum of eta over a time window is the sum of |Delta
+    e^{eta}(t)|^{omega-} A_t over the negative jumps of e^{eta} in the
+    window, with marks A_t i.i.d. with the law of A under P_1 and
+    independent of eta. B(n) is the family of masses at birth of the cells
+    of generation n + 1, G(n) the sigma-field of the cells of generation
+    at most n, a(x, r) the density of the sum of x_i^{omega-} A_i for
+    i.i.d. copies A_i of A, and M+(n) the sum of X_u(0)^{omega+} over
+    generation n + 1. Theorem 4.1: for r > 0, a(B(n), r) is a
+    G(n)-martingale under P_1, integrable, with mean a(r), and a(r) > 0. A
+    conditioning family K is a family of probability measures K_r, r > 0,
+    on cell systems with K_r(B) = a(r)^{-1} E_1[a(B(n), r) 1_B] for every
+    n and B in G(n) (the paper's P_1(. | A = r)). Corollary 4.2: such a
+    family exists; for every such K, r -> K_r(B) is measurable on (0,
+    infinity), and E_1[G(X) f(A)] = integral over r > 0 of K_r(G) f(r)
+    a(r) dr for all measurable f: R -> [0, infinity] and G >= 0. Lemma
+    4.3: for every such K, x, r > 0 and B in G(n), the image P_x(. | A =
+    r) of K_{r x^{-omega-}} by the rescaling X -> X^(x) satisfies P_x(B |
+    A = r) = x^{omega-} a(r x^{-omega-})^{-1} E_x[a(B(n), r) 1_B].
+    Corollary 4.4: for every such K and measurable G >= 0,
+    E_1[G(X^(A^{-1/omega-}))] = omega- times the integral over x > 0 of
+    a(x^{-omega-}) E_x[G | A = 1] x^{-1-omega-} dx. Corollary 4.5
+    (corrected): for every such K and n >= 0, with L_r = a(B(n), r)/a(r):
+    (i) L_r - M+(n) is integrable for r > 0 and E_1|L_r - M+(n)| tends to
+    0 as r tends to infinity; (ii) the supremum over B in G(n) of |K_r(B)
+    - E_1[M+(n) 1_B]| tends to 0; (iii) K_r(G) tends to E_1[G M+(n)] for
+    every bounded G(n)-measurable G; (iv) the liminf of K_r(G) is at least
+    E_1[G M+(n)] for every G(n)-measurable G >= 0.
+  authors:
+    - Igor Kortchemski
+  license: Apache-2.0
+  responsible_maintainers:
+    - Igor Kortchemski
+classification:
+  arxiv: [math.PR]
+  msc2020: [60G18, 60J80]
+sources:
+  - title: "On conditioning a self-similar growth-fragmentation by its intrinsic area"
+    authors: [Jean Bertoin, Nicolas Curien, Igor Kortchemski]
+    id: arXiv:1908.07830v1
+    type: paper
+    location: https://arxiv.org/abs/1908.07830v1
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Ann. Inst. H. Poincare Probab. Statist. 57 (2021), no. 2,
+      1136-1156, doi:10.1214/20-AIHP1110, with the same numbering. Igor
+      Kortchemski, a coauthor of the paper, made the formalization; the
+      other two coauthors did not take part in it. The paper is not
+      redistributed in this repository and is not covered by the code
+      license.
+related_formalizations:
+  - id: https://github.com/igor-kortchemski/growth-fragmentation-martingales
+    relationship: builds-on
+    note: >-
+      Lake dependency, commit 24a558e1af69858cce89df74809eee0dd562c481:
+      the formalization of arXiv:1605.00581 (Bertoin, Budd, Curien,
+      Kortchemski), which gives the cell systems, the genealogical
+      martingales, the intrinsic area, its tail, the spinal
+      decomposition under the area-tilted law and the entrance law from
+      0. Its own public dependencies (random-trees-lean,
+      planar-maps-growth-fragmentations, self-similar-markov-chains,
+      percolation-looptrees, random-stable-looptrees) are pinned in
+      lake-manifest.json. The Challenges do not use it: they restate the
+      definitions they need with Mathlib only.
+status:
+  scope: >-
+    The repository proves 18 theorems: all 16 numbered results of the
+    paper (Theorems 1.1 and 1.2, Lemmas 3.1 to 3.5, Corollaries 3.6 and
+    3.7, Theorem 4.1, Corollary 4.2, Lemma 4.3, Corollaries 4.4 and 4.5,
+    Lemma 4.6, Proposition 4.7) and two companion statements on the
+    canonical measure (existsCanonicalMeasure, canonicalEveMarginal), with
+    no cited result assumed. This entry compares 5 of them, listed in
+    comparator/B.json and restated in
+    GrowthFragmentationAreaChallenge/B.lean with Mathlib imports only.
+    Corollary 4.5 is in corrected form (convergence for bounded G, and a
+    lower bound for G >= 0). The other results are compared in the other
+    two entries. The remarks of the paper are not formalized.
+  # The sorries of the Challenges are deliberate and are not counted here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: GrowthFragmentationArea.theorem4_1
+      file: GrowthFragmentationArea/Results.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator/B.json
+    - declaration: GrowthFragmentationArea.corollary4_2
+      file: GrowthFragmentationArea/Results.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator/B.json
+    - declaration: GrowthFragmentationArea.lemma4_3
+      file: GrowthFragmentationArea/Results.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator/B.json
+    - declaration: GrowthFragmentationArea.corollary4_4
+      file: GrowthFragmentationArea/Results.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator/B.json
+    - declaration: GrowthFragmentationArea.corollary4_5
+      file: GrowthFragmentationArea/Results.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator/B.json
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus, Claude Sonnet, GPT-6.2 Sol, GPT-6.3 Astra, Gemini Carbon High, DeepSeek, Kimi]
+      framework: Claude Code, OpenAI Codex and Open Math OS
+      tool_setup: >-
+        Lean 4.35.0 and Mathlib v4.35.0. Claude Code ran Claude Opus
+        and Sonnet as coordinator, workers and auditors; OpenAI Codex
+        ran GPT-6.2 Sol for proofs and statement audits and GPT-6.3
+        Astra for proof routes, decisions on corrected readings and
+        statement reviews; DeepSeek and Kimi (Moonshot AI) models
+        wrote proofs through Open Math OS; Gemini Carbon High (Google)
+        made blind statement reviews. Lean's Comparator, leanchecker
+        and NanoDa check the Challenges against the Solutions.
+      cost:
+        wall_time: two days, 21 and 22 December 2026
+        spend_usd: subscription-based
+        hardware: local workstations for the Lean builds; models through their vendors' services
+      prompting_notes: >-
+        Formalize every numbered result of the paper, self-contained,
+        preserving hypotheses, quantifiers and boundary cases; when a
+        printed statement is faulty, state the corrected form and
+        record the departure.
+  spend_usd: subscription-based
+  notes: >-
+    The code and documentation were produced with AI assistance under the
+    direction of Igor Kortchemski, a coauthor of the paper. Agent audits
+    are not human peer review, and no human line-by-line review of the
+    proofs is claimed.
+fidelity:
+  divergences: >-
+    As FORMALIZATION_REPORT.md records. Corrections in this entry:
+    Corollary 4.5 is printed as the limit of E_1(G | A = r) for every
+    G(n)-measurable G >= 0. The paper's proof gives the L1 convergence of
+    the likelihood ratios, hence the limit for bounded G only, so the
+    printed statement is not implied by the proof; it fails for some
+    unbounded G, as an independent check by hand confirmed with a
+    counterexample that is not formalized. Lean proves the L1 convergence,
+    the uniform convergence over events of G(n), the limit for bounded G
+    and the lower bound for G >= 0. The uniform quantity in (ii) is not
+    literally the total variation distance: it is at most that distance
+    and at least half of it. Conventions: the conditional laws are encoded
+    by the predicate IsAreaConditioning, through the paper's display (29);
+    Corollary 4.2 takes f: R -> [0, infinity] evaluated at the area,
+    slightly more general than the paper's f: (0, infinity) -> R+, and
+    adds the measurability in r. Every statement assumes the standing
+    assumptions of Section 2 of the paper (IsStanding), which are not
+    shown satisfiable in Lean; given them, cell systems, the shifted
+    characteristics, marked drivers, the conditioning families and the
+    canonical measure are shown to exist. The repository has four
+    corrections in all: Lemma 3.4, Corollary 4.5, Lemma 4.6 and
+    Proposition 4.7.
+review:
+  status: self-assessed
+  notes: >-
+    The statements were audited against the paper by Claude Sonnet
+    auditors and GPT-6.2 Sol, read back blind from their Lean forms, and
+    reviewed blind and separately by GPT-6.3 Astra and Gemini Carbon High,
+    who both approved all 18 statements and confirmed the four corrections
+    before proof work began; at Igor Kortchemski's request, GPT-6.3 Astra
+    then reviewed and ratified these approvals and the decisions on
+    corrected readings (21 December 2026). An independent Claude Sonnet
+    audit against the published version confirmed the corrections, and a
+    final fidelity review of each entry passed on 22 December 2026. The
+    kernel checks every proof; no human line-by-line review of the proofs
+    is claimed. Checks of this entry: the local Comparator, leanchecker
+    and NanoDa run of comparator/B.json passed on 22 December 2026, on the
+    Lean sources of the first public commit; the official preflight is to
+    be run on the published commit.
+alignment:
+  namespace: GrowthFragmentationArea
+  statements:
+    - source: 'Theorem 4.1'
+      lean: GrowthFragmentationArea.theorem4_1
+      module: GrowthFragmentationArea.Statements.Section4
+      status: proved
+      note: 'Density martingales a(B(n), r); compared'
+    - source: 'Corollary 4.2'
+      lean: GrowthFragmentationArea.corollary4_2
+      module: GrowthFragmentationArea.Statements.Section4
+      status: proved
+      note: 'Existence, measurability in r and disintegration of the conditional laws; compared'
+    - source: 'Lemma 4.3'
+      lean: GrowthFragmentationArea.lemma4_3
+      module: GrowthFragmentationArea.Statements.Section4
+      status: proved
+      note: 'Conditional laws started from x; compared'
+    - source: 'Corollary 4.4'
+      lean: GrowthFragmentationArea.corollary4_4
+      module: GrowthFragmentationArea.Statements.Section4
+      status: proved
+      note: 'The randomly rescaled system as a mixture; compared'
+    - source: 'Corollary 4.5'
+      lean: GrowthFragmentationArea.corollary4_5
+      module: GrowthFragmentationArea.Statements.Section4
+      status: proved
+      note: 'Large area limit for bounded G, lower bound for G >= 0 (corrected); compared'
+acknowledgements: >-
+  Lean, Mathlib, growth-fragmentation-martingales, random-trees-lean,
+  planar-maps-growth-fragmentations, self-similar-markov-chains,
+  percolation-looptrees and random-stable-looptrees.
