@@ -246,5 +246,10 @@ use, importing only Mathlib. Their `sorry`s are deliberate, since a Challenge on
   Solution in `leanchecker` and NanoDa. On 22 December 2026, on the Lean sources of the first
   public commit, statements and reachable constants match, only permitted axioms are used, and both
   kernel replays accept the Solution, for all three entries.
+- **CI:** the build and axiom workflow passed on commit `6202456` on 22 December 2026.
 - **Official preflight:** Palomar's full mechanical preflight (`.github/workflows/palomar.yml`,
-  pipeline `d066dab`) is to be run on the published commit, for each of the three entries.
+  pipeline `d066dab`, mode `full`, profile `palomar-standard-v1`) passed on commit `6202456` on
+  22 December 2026 for each of the three entries ([A](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/50943651528), [B](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/50943664366), [C](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/50943676452)): no errors, Comparator
+  match with only the permitted axioms, con-ron and NanoDa accept. It is the submitter's check,
+  distinct from Palomar's own verification of a submitted commit. Later commits change
+  documentation only.
