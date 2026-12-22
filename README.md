@@ -12,10 +12,10 @@ This is a Lean 4 and Mathlib formalization of *On conditioning a self-similar gr
 by its intrinsic area* by Jean Bertoin, Nicolas Curien and Igor Kortchemski, *Annales de l'Institut
 Henri Poincaré, Probabilités et Statistiques* 57 (2021), no. 2, 1136–1156,
 [doi:10.1214/20-AIHP1110](https://doi.org/10.1214/20-AIHP1110)
-([arXiv:1908.07830v1](https://arxiv.org/abs/1908.07830v1)). **All 16 numbered results of the paper
-are stated in Lean and proved, together with two companion statements on the canonical measure.
-Four printed statements are corrected ([below](#main-results)). No result cited by the paper is
-assumed. The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`, with no
+([arXiv:1908.07830v1](https://arxiv.org/abs/1908.07830v1)). **The formalization covers all 16 numbered
+results and two companion statements on the canonical measure. It corrects three printed statements
+and formalizes the conclusions of the proof of Corollary 4.5 ([below](#main-results)). No result
+cited by the paper is assumed. The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`, with no
 `sorry` outside the Challenges.**
 Links: [statements](GrowthFragmentationArea/Statements) ·
 [correspondence record](FORMALIZATION_REPORT.md) · [verification](#verify).
@@ -48,7 +48,7 @@ a result, and "—" marks a result that is proved in the repository but not comp
 | B | Theorem 4.1 | [`theorem4_1`](GrowthFragmentationArea/Statements/Section4.lean) | $(a(\mathcal B(n),r))_n$ is a $\mathcal G(n)$-martingale with mean $a(r)>0$ |
 | B | Corollary 4.2 | [`corollary4_2`](GrowthFragmentationArea/Statements/Section4.lean) | $\mathcal P_1(\cdot\mid\mathcal A=r)$ exists, is measurable in $r$ and disintegrates $\mathcal P_1$ |
 | — | Lemma 4.3, Corollary 4.4 | [`lemma4_3`](GrowthFragmentationArea/Statements/Section4.lean), [`corollary4_4`](GrowthFragmentationArea/Statements/Section4.lean) | scaling of the conditional laws in the initial mass; $\mathcal X^{(\mathcal A^{-1/\omega_-})}$ as a mixture |
-| B | Corollary 4.5 | [`corollary4_5`](GrowthFragmentationArea/Statements/Section4.lean) | as $r\to\infty$, $a(\mathcal B(n),r)/a(r)\to\mathcal M^+(n)$ in $L^1$, and $\mathcal P_1(\cdot\mid\mathcal A=r)$ on $\mathcal G(n)$ tends to $\mathcal M^+(n)\,\mathcal P_1$ uniformly over events (corrected) |
+| B | Corollary 4.5 | [`corollary4_5`](GrowthFragmentationArea/Statements/Section4.lean) | as $r\to\infty$, $a(\mathcal B(n),r)/a(r)\to\mathcal M^+(n)$ in $L^1$, with uniform convergence over $\mathcal G(n)$ events, convergence of expectations for bounded observables, and a liminf lower bound for nonnegative observables |
 | — | Lemma 4.6 | [`lemma4_6`](GrowthFragmentationArea/Statements/Section4.lean) | for $\alpha<0$, $\mathcal N^-_0(\mathcal A>r)=c\,(\omega_+/\omega_\Delta)\,r^{-\omega_\Delta/\omega_-}$, $\omega_\Delta=\omega_+-\omega_-$ (corrected) |
 | C | Proposition 4.7 | [`proposition4_7`](GrowthFragmentationArea/Statements/Section4.lean) | $\mathcal N^-_0=c\,(\omega_+/\omega_-)\int_0^\infty\mathcal N^-_0(\cdot\mid\mathcal A=r)\,r^{-1-\omega_\Delta/\omega_-}\,dr$ (corrected) |
 
@@ -58,17 +58,15 @@ Proposition 4.7 is not about a possibly non-existent measure), and its Eve cell 
 $n^-_0$ of the paper (`canonicalEveMarginal`, not compared). The
 [report](FORMALIZATION_REPORT.md#result-correspondence) lists all 18 theorems with their hypotheses.
 
-**Corrections.** Four printed statements are corrected. In Lemma 3.4 the post-supremum sum includes
-the jump at the time of the supremum ($t\ge0$, with $\vec\eta(0-)=0$), and the limit in (ii) is
-shown to exist. Corollary 4.5 is printed as a limit for every $\mathcal G(n)$-measurable $G\ge0$; the
-paper's proof gives the $L^1$ convergence of the likelihood ratios, hence the limit for bounded $G$
-only, and an independent check by hand, not formalized, found an unbounded $G$ for which the limit
-fails. Lean proves the $L^1$ convergence, the uniform convergence over events of $\mathcal G(n)$, the
-limit for bounded $G$ and a lower bound for every $G\ge0$. The constant of Lemma 4.6 is
-$c\,\omega_+/\omega_\Delta$, not $c$; in Proposition 4.7 the exponent is $-1-\omega_\Delta/\omega_-$,
-not $-1+\omega_\Delta/\omega_-$, and the constants follow Lemma 4.6. See
-[Corrections to the paper](FORMALIZATION_REPORT.md#corrections-to-the-paper), which also lists the
-conventions fixed by the formalization.
+**Scope of Corollary 4.5.** The printed corollary asserts convergence of expectations for every
+nonnegative $\mathcal G(n)$-measurable observable $G$. Lean proves convergence for bounded $G$
+and a liminf lower bound for nonnegative $G$. The $L^1$ argument for the likelihood ratios
+leaves convergence for general unbounded nonnegative $G$ unresolved.
+
+**Corrections.** In Lemma 3.4 the post-supremum sum includes the jump at the time of the supremum
+($t\ge0$, with $\vec\eta(0-)=0$), and the limit in (ii) is shown to exist. The constant of Lemma 4.6
+is $c\,\omega_+/\omega_\Delta$. In Proposition 4.7 the exponent is $-1-\omega_\Delta/\omega_-$ and
+the constants follow Lemma 4.6. See the [formalization report](FORMALIZATION_REPORT.md#corrections-to-the-paper).
 
 **Proof routes.** The results that the paper cites are proved here or in the formalization of
 arXiv:1605.00581 that this one builds on, among them the Fourier decay of Liu's smoothing

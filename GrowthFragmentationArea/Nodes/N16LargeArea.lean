@@ -12,9 +12,12 @@ public import GrowthFragmentationArea.Statements.Section4
 public import GrowthFragmentationArea.Nodes.N16.Assembly
 
 /-!
-# Node N16: Corollary 4.5 (conditioning on a large area), corrected
+# Node N16: Corollary 4.5 (conditioning on a large area)
 
-`corollary4_5_of` assumes the frozen `Theorem1_2`, `Theorem4_1`, `Corollary4_2` and `Corollary3_7`. Route: (i) `a(ℬ(n), r)/a(r) → 𝓜⁺(n)` in `L¹`: pointwise `liminf` from Corollary 3.7 and Theorem 1.2-type asymptotics, expectations equal (`𝓔 a(ℬ(n), r) = a(r)`, `𝓔 𝓜⁺(n) = 1`), then Scheffé's lemma (`tendsto_integral_abs_sub_of_liminf`-type: nonnegative functions with converging integrals and pointwise liminf ≥ limit converge in `L¹`); (ii)–(iv) from (i) and the Doob formula of `IsAreaConditioning`; (iv) by Fatou.
+For (i), the pointwise liminf bound for the likelihood ratios comes from Corollary 3.7 and
+Theorem 1.2. The ratios and `𝓜⁺(n)` have expectation one, so Scheffé's lemma gives `L¹` convergence.
+Clauses (ii) and (iii) use this convergence and the Doob formula of `IsAreaConditioning`.
+Clause (iv) uses the pointwise liminf bound, the Doob formula and Fatou's lemma.
 -/
 
 @[expose] public section

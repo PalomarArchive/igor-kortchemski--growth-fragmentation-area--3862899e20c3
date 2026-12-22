@@ -18,9 +18,9 @@ uniqueness of the canonical measure `𝒩⁻₀`.
 `𝒫_x` that of `cellSys α x (ξ ω) (ζ ω)`; expectations under `𝒫_x` are integrals over `ω`.
 
 Departures from the paper (provisional decisions D1, D4 of the plan):
-* Corollary 4.5 is false as printed for unbounded `G ≥ 0`; it is stated as the `L¹` convergence of
-  the likelihood ratios of its proof, with its consequences: convergence in total variation on
-  `𝒢(n)`, convergence for bounded `G`, and the lower bound for every `G ≥ 0`.
+* Corollary 4.5 proves `L¹` convergence of the likelihood ratios, convergence in total variation on
+  `𝒢(n)`, convergence for bounded `G`, and the liminf lower bound for every measurable `G ≥ 0`.
+  The `L¹` argument leaves convergence for general unbounded nonnegative `G` unresolved.
 * Lemma 4.6: the constant is `c ω₊/ω_Δ`, not `c` (the paper's proof gives this value).
 * Proposition 4.7: the density of `𝒜` under `𝒩⁻₀` is `c (ω₊/ω₋) r^{-1-ω_Δ/ω₋}` (the exponent is
   printed `-1 + ω_Δ/ω₋`), and `𝒩⁻₀(· | 𝒜 > 1)` is normalised by `c ω₊/ω_Δ`, by Lemma 4.6.
@@ -99,14 +99,13 @@ def Corollary4_4 : Prop :=
 
 /-! ## Section 4.2 -/
 
-/-- **Corollary 4.5** (`C5`), corrected. Fix `n ≥ 0` and write `𝓜⁺(n) = ∑_{|u| = n+1} 𝒳_u(0)^{ω₊}`.
+/-- **Corollary 4.5** (`C5`). Fix `n ≥ 0` and write `𝓜⁺(n) = ∑_{|u| = n+1} 𝒳_u(0)^{ω₊}`.
 (i) `a(ℬ(n), r) / a(r) → 𝓜⁺(n)` in `L¹(𝒫₁)` as `r → ∞`;
 (ii) consequently the restriction of `𝒫₁(· | 𝒜 = r)` to `𝒢(n)` converges in total variation to
 that of `𝓜⁺(n) 𝒫₁`;
 (iii) `𝓔₁(G(𝒳) | 𝒜 = r) → 𝓔₁(G(𝒳) 𝓜⁺(n))` for every bounded `𝒢(n)`-measurable `G`;
 (iv) `liminf_{r → ∞} 𝓔₁(G(𝒳) | 𝒜 = r) ≥ 𝓔₁(G(𝒳) 𝓜⁺(n))` for every `𝒢(n)`-measurable `G ≥ 0`.
-(The printed statement, the limit for every `𝒢(n)`-measurable `G ≥ 0`, fails for some unbounded
-`G`.) -/
+The `L¹` argument leaves convergence for general unbounded nonnegative `G` unresolved. -/
 def Corollary4_5 : Prop :=
   ∀ (c : Characteristics) (ωm ωp α : ℝ), IsStanding c ωm ωp →
     ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) (ξ : Ω → Ulam → Path)

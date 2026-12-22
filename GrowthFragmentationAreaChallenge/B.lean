@@ -26,10 +26,10 @@ public import Mathlib.Probability.ProductMeasure
 # Growth-fragmentations and the area of Bertoin, Curien and Kortchemski: conditioning on the area
 
 Theorem 4.1 and Corollaries 4.2 and 4.5 (arXiv:1908.07830), restated
-with Mathlib only. Corrections relative to the printed paper: Corollary 4.5 is stated with four
-clauses (the `L¹` convergence of the likelihood ratios, convergence in total variation on `𝒢(n)`,
-convergence for bounded `G`, and the lower bound for `G ≥ 0`) instead of the printed limit for every
-`𝒢(n)`-measurable `G ≥ 0`, which fails for some unbounded `G`. In Corollary 4.2 the family
+with Mathlib only. Corollary 4.5 states `L¹` convergence of the likelihood ratios, convergence
+in total variation on `𝒢(n)`, convergence for bounded `G`, and the liminf lower bound for
+nonnegative measurable `G`. The `L¹` argument leaves convergence for general unbounded
+nonnegative `G` unresolved. In Corollary 4.2 the family
 `𝒫₁(· | 𝒜 = r)` (the Daniell–Kolmogorov extension of `E:Doob`) is encoded by the predicate
 `IsAreaConditioning`, and the measurability of `r ↦ 𝒫₁(B | 𝒜 = r)` is added.
 Encodings: `IsStanding` packages the standing assumptions of Section 2; densities are derivatives of
@@ -369,14 +369,13 @@ def Corollary4_2 : Prop :=
         ∫⁻ ω, G (cellSys α 1 (ξ ω) (ζ ω)) * f (area α 1 ωm (ξ ω) (ζ ω)) ∂μ =
           ∫⁻ r in Ioi 0, (∫⁻ 𝒳, G 𝒳 ∂K r) * f r * ENNReal.ofReal (areaDensity α ωm μ ξ ζ r)
 
-/-- **Corollary 4.5** (`C5`), corrected. Fix `n ≥ 0` and write `𝓜⁺(n) = ∑_{|u| = n+1} 𝒳_u(0)^{ω₊}`.
+/-- **Corollary 4.5** (`C5`). Fix `n ≥ 0` and write `𝓜⁺(n) = ∑_{|u| = n+1} 𝒳_u(0)^{ω₊}`.
 (i) `a(ℬ(n), r) / a(r) → 𝓜⁺(n)` in `L¹(𝒫₁)` as `r → ∞`;
 (ii) consequently the restriction of `𝒫₁(· | 𝒜 = r)` to `𝒢(n)` converges in total variation to
 that of `𝓜⁺(n) 𝒫₁`;
 (iii) `𝓔₁(G(𝒳) | 𝒜 = r) → 𝓔₁(G(𝒳) 𝓜⁺(n))` for every bounded `𝒢(n)`-measurable `G`;
 (iv) `liminf_{r → ∞} 𝓔₁(G(𝒳) | 𝒜 = r) ≥ 𝓔₁(G(𝒳) 𝓜⁺(n))` for every `𝒢(n)`-measurable `G ≥ 0`.
-(The printed statement, the limit for every `𝒢(n)`-measurable `G ≥ 0`, fails for some unbounded
-`G`.) -/
+The `L¹` argument leaves convergence for general unbounded nonnegative `G` unresolved. -/
 def Corollary4_5 : Prop :=
   ∀ (c : Characteristics) (ωm ωp α : ℝ), IsStanding c ωm ωp →
     ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) (ξ : Ω → Ulam → Path)

@@ -6,8 +6,8 @@ project:
     Lean 4 formalization of "On conditioning a self-similar
     growth-fragmentation by its intrinsic area" by Jean Bertoin, Nicolas
     Curien and Igor Kortchemski (Ann. Inst. H. Poincare Probab. Statist.
-    57 (2021), no. 2), which proves all 16 numbered results of the
-    paper, self-contained, with two companion statements on the
+    57 (2021), no. 2), which covers all 16 numbered results of the
+    paper and proves two companion statements on the
     canonical measure. The Palomar entries register the main results
     only; the other statements are proved in the repository. This entry,
     B of three, compares Theorem 4.1 and Corollaries 4.2 and 4.5, on
@@ -44,8 +44,8 @@ project:
     (the paper's P_1(. | A = r)). Corollary 4.2: such a family exists;
     for every such K, r -> K_r(B) is measurable on (0, infinity), and
     E_1[G(X) f(A)] = integral over r > 0 of K_r(G) f(r) a(r) dr for all
-    measurable f: R -> [0, infinity] and G >= 0. Corollary 4.5
-    (corrected): for every such K and n >= 0, with L_r = a(B(n),
+    measurable f: R -> [0, infinity] and G >= 0. In Corollary 4.5,
+    let K be any such conditioning family and n >= 0. With L_r = a(B(n),
     r)/a(r): (i) L_r - M+(n) is integrable for r > 0 and E_1|L_r -
     M+(n)| tends to 0 as r tends to infinity; (ii) the supremum over B
     in G(n) of |K_r(B) - E_1[M+(n) 1_B]| tends to 0; (iii) K_r(G) tends
@@ -90,7 +90,7 @@ related_formalizations:
       definitions they need with Mathlib only.
 status:
   scope: >-
-    The repository proves 18 theorems: all 16 numbered results of the
+    The repository proves 18 theorems covering all 16 numbered results of the
     paper (Theorems 1.1 and 1.2, Lemmas 3.1 to 3.5, Corollaries 3.6 and
     3.7, Theorem 4.1, Corollary 4.2, Lemma 4.3, Corollaries 4.4 and 4.5,
     Lemma 4.6, Proposition 4.7) and two companion statements on the
@@ -99,10 +99,9 @@ status:
     results only. This entry compares 3 of them, Theorem 4.1 and
     Corollaries 4.2 and 4.5, listed in comparator/B.json and restated in
     GrowthFragmentationAreaChallenge/B.lean with Mathlib imports only.
-    Corollary 4.5 is in corrected form (convergence for bounded G, and a
-    lower bound for G >= 0). The other results are proved in the
-    repository and are not compared in this entry. The remarks of the
-    paper are not formalized.
+    The formalization of Corollary 4.5 proves convergence for bounded G
+    and a liminf lower bound for nonnegative G. The remarks of the paper
+    are not formalized.
   # The sorries of the Challenges are deliberate and are not counted here.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -154,17 +153,16 @@ automation:
     proofs is claimed.
 fidelity:
   divergences: >-
-    As FORMALIZATION_REPORT.md records. Corrections in this entry:
+    As FORMALIZATION_REPORT.md records, the scope of the formal result
+    for Corollary 4.5 is narrower than the printed statement.
     Corollary 4.5 is printed as the limit of E_1(G | A = r) for every
-    G(n)-measurable G >= 0. The paper's proof gives the L1 convergence
-    of the likelihood ratios, hence the limit for bounded G only, so the
-    printed statement is not implied by the proof; it fails for some
-    unbounded G, as an independent check by hand confirmed with a
-    counterexample that is not formalized. Lean proves the L1
+    G(n)-measurable G >= 0. The paper's L1 argument for the likelihood
+    ratios gives convergence for bounded G and leaves convergence for
+    general unbounded nonnegative G unresolved. Lean proves the L1
     convergence, the uniform convergence over events of G(n), the limit
-    for bounded G and the lower bound for G >= 0. The uniform quantity
-    in (ii) is not literally the total variation distance: it is at most
-    that distance and at least half of it. Conventions: the conditional
+    for bounded G and the liminf lower bound for nonnegative G. The
+    uniform quantity in (ii) is at most the total variation distance
+    and at least half of it. Conventions: the conditional
     laws are encoded by the predicate IsAreaConditioning, through the
     paper's display (29); Corollary 4.2 takes f: R -> [0, infinity]
     evaluated at the area, slightly more general than the paper's f: (0,
@@ -175,21 +173,20 @@ fidelity:
     assumptions of Section 2 of the paper (IsStanding), which are not
     shown satisfiable in Lean; given them, cell systems, the shifted
     characteristics, the conditioning families and the canonical measure
-    are shown to exist. The repository has four corrections in all:
-    Lemma 3.4, Corollary 4.5, Lemma 4.6 and Proposition 4.7; this entry
-    compares Corollary 4.5 only.
+    are shown to exist. The repository also corrects Lemmas 3.4 and 4.6
+    and Proposition 4.7.
 review:
   status: self-assessed
   notes: >-
     The statements were audited against the paper by Claude Sonnet
     auditors and GPT-6.2 Sol, read back blind from their Lean forms, and
     reviewed blind and separately by GPT-6.3 Astra and Gemini Carbon
-    High, who both approved all 18 statements and confirmed the four
-    corrections before proof work began; at Igor Kortchemski's request,
+    High, who both approved all 18 formal statements before proof work
+    began. At Igor Kortchemski's request,
     GPT-6.3 Astra then reviewed and ratified these approvals and the
-    decisions on corrected readings (21 December 2026). An independent
-    Claude Sonnet audit against the published version confirmed the
-    corrections, and a final fidelity review of each entry passed on 22
+    decisions on corrected readings (21 December 2026). A separate
+    Claude Sonnet audit compared the divergences with the published
+    version, and a final fidelity review of each entry passed on 22
     December 2026. The kernel checks every proof; no human line-by-line
     review of the proofs is claimed. Checks of this entry: the local
     Comparator, leanchecker and NanoDa run of comparator/B.json, CI and
@@ -214,7 +211,7 @@ alignment:
       lean: GrowthFragmentationArea.corollary4_5
       module: GrowthFragmentationArea.Statements.Section4
       status: proved
-      note: 'Large area limit for bounded G, lower bound for G >= 0 (corrected); compared'
+      note: 'Large area limit for bounded G and liminf lower bound for nonnegative G'
 acknowledgements: >-
   Lean, Mathlib, growth-fragmentation-martingales, random-trees-lean,
   planar-maps-growth-fragmentations, self-similar-markov-chains,

@@ -10,7 +10,8 @@ display (1)).
 
 - **Paper formalized:** arXiv:1908.07830v1. The published version, Ann. Inst. H. Poincaré Probab.
   Statist. 57 (2021), no. 2, 1136–1156, doi:10.1214/20-AIHP1110, has the same numbering.
-- **In scope:** the 16 numbered results: Theorems 1.1 and 1.2; Lemmas 3.1, 3.2, 3.3, 3.4 and 3.5,
+- **In scope** are the 16 numbered results, with the scope of Corollary 4.5 specified below.
+  These are Theorems 1.1 and 1.2; Lemmas 3.1, 3.2, 3.3, 3.4 and 3.5,
   Corollaries 3.6 and 3.7; Theorem 4.1, Corollary 4.2, Lemma 4.3, Corollaries 4.4 and 4.5, Lemma 4.6,
   Proposition 4.7. They are proved without assuming any result cited by the paper: what the paper
   takes from other works is proved here or in the public formalization of arXiv:1605.00581 that this
@@ -29,8 +30,9 @@ Each statement is a proposition `Name : Prop` in a module `GrowthFragmentationAr
 (`Sections13` or `Section4`), and the theorem `name : Name`, with a lowercase initial, is in
 `GrowthFragmentationArea/Results.lean`. All 18 are proved. "Palomar entry" gives the entry whose
 Challenge, `GrowthFragmentationAreaChallenge/X.lean`, states the result, and "—" marks a result that
-is proved in the repository but compared in no entry; C1–C4 refer to the
-[corrections](#corrections-to-the-paper), F1–F7 to the [conventions](#form-of-the-statements).
+is proved in the repository and outside the comparison. C1–C4 refer to the
+[departures from the printed statements](#corrections-to-the-paper), F1–F7 to the
+[conventions](#form-of-the-statements).
 
 Every statement holds for all characteristics $c$ and reals $\omega_-,\omega_+,\alpha$ satisfying
 the standing assumptions `IsStanding c ωm ωp` (F1), and for every probability space carrying the
@@ -72,12 +74,10 @@ repository, and the build and the axiom check of the CI cover them.
 
 ## Corrections to the paper
 
-Where a printed statement is false or does not hold as printed, the Lean statement uses a corrected
-form, and the corrected statement is proved in Lean. Four statements are corrected. The evidence
-for each failure is stated; it is not itself proved in Lean. Corrections C2 and C4 concern
-statements compared in Palomar entries B and C; C1 and C3 concern Lemmas 3.4 and 4.6, which are
-proved in the repository and compared in no entry. The corrected tail of Lemma 4.6 is the constant
-of the normalisation in Proposition 4.7 (compared).
+Lean proves corrected forms of Lemmas 3.4 and 4.6 and Proposition 4.7. It also formalizes the
+conclusions of the argument for Corollary 4.5, with the scope given in C2 below. Palomar entries B
+and C compare Corollary 4.5 and Proposition 4.7, respectively. The corrected tail of Lemma 4.6
+gives the normalisation in Proposition 4.7.
 
 1. **(C1) Lemma 3.4.** Printed: $\vec{\mathcal A}$ is built from the jumps of the post-supremum
    process $\vec\eta$ at times $t>0$, and (ii) is written with a $\limsup$. Lean: the jumps at times
@@ -89,12 +89,12 @@ of the normalisation in Proposition 4.7 (compared).
    where $e^{x\omega_-}$ is meant, a typo with no effect on the statement.
 2. **(C2) Corollary 4.5.** Printed: $\lim_{r\to\infty}\mathcal E_1(G\mid\mathcal A=r)=
    \mathcal E_1(G\,\mathcal M^+(n))$ for every $\mathcal G(n)$-measurable $G\ge0$. The paper's proof
-   gives the $L^1$ convergence of $a(\mathcal B(n),r)/a(r)$ to $\mathcal M^+(n)$, hence the limit for
-   bounded $G$ only, so the printed statement is not implied by the proof. It fails for some
-   unbounded $G$: an independent check by hand confirmed a counterexample, which is not formalized.
-   Lean proves the four conclusions of the table: the $L^1$ convergence, the uniform convergence over
-   events of $\mathcal G(n)$, the limit for bounded $G$, and $\liminf\ge$ for every $G\ge0$. The
-   uniform quantity $\sup_{B\in\mathcal G(n)}\lvert K_r(B)-\mathcal E_1[\mathcal M^+(n)\mathbf
+   gives the $L^1$ convergence of $a(\mathcal B(n),r)/a(r)$ to $\mathcal M^+(n)$, which yields
+   convergence for bounded $G$ and leaves convergence for general unbounded nonnegative $G$
+   unresolved. Lean proves the $L^1$ convergence, uniform convergence over events of
+   $\mathcal G(n)$, convergence for bounded $G$, and the liminf lower bound for every measurable
+   $G\ge0$. The uniform quantity
+   $\sup_{B\in\mathcal G(n)}\lvert K_r(B)-\mathcal E_1[\mathcal M^+(n)\mathbf
    1_B]\rvert$ is not literally the total variation distance between the restrictions to
    $\mathcal G(n)$: it is at most that distance and at least half of it, so the two convergences are
    equivalent.
@@ -230,7 +230,7 @@ All dates are 2026.
   A second Sonnet audit passed every changed statement. Agents that had not seen the paper read back
   the main statements from their Lean forms.
 - **Blind reviews.** GPT-6.3 Astra and Gemini Carbon High reviewed the 18 statements blind and
-  separately against the paper. Both approved all 18 and confirmed the four corrections.
+  separately against the paper. Both approved all 18 formal statements.
 - **Freeze and order relative to proof work.** The 18 approved statements, with every definition,
   statement file, Challenge and Comparator configuration, were frozen on 21 December before proof
   work began. Later freeze records added only the helper import of `Results.lean`, the proofs and the
@@ -240,8 +240,9 @@ All dates are 2026.
 - **Ratification.** At Igor Kortchemski's request, GPT-6.3 Astra reviewed and ratified the
   decisions and the provisional approvals on 21 December.
 - **Seals, corrections and final review.** Claude Sonnet auditors re-audited the proofs of the main
-  results as they were completed. An independent Claude Sonnet audit against the published version
-  confirmed the four corrections. A final fidelity review of each of the three entries, covering every statement they then compared (a superset of the present ones), passed on 22 December.
+  results as they were completed. A separate Claude Sonnet audit compared the divergences above
+  with the published version. A final fidelity review of each of the three entries, covering
+  every statement they then compared (a superset of the present ones), passed on 22 December.
 
 The kernel checked every proof. No human line-by-line review of the proofs is claimed.
 

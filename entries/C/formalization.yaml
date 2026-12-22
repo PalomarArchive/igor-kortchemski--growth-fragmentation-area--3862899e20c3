@@ -6,8 +6,8 @@ project:
     Lean 4 formalization of "On conditioning a self-similar
     growth-fragmentation by its intrinsic area" by Jean Bertoin, Nicolas
     Curien and Igor Kortchemski (Ann. Inst. H. Poincare Probab. Statist.
-    57 (2021), no. 2), which proves all 16 numbered results of the
-    paper, self-contained, with two companion statements on the
+    57 (2021), no. 2), which covers all 16 numbered results of the
+    paper and proves two companion statements on the
     canonical measure. The Palomar entries register the main results
     only; the other statements are proved in the repository. This entry,
     C of three, compares Proposition 4.7 on the canonical measure, with
@@ -93,7 +93,7 @@ related_formalizations:
       definitions they need with Mathlib only.
 status:
   scope: >-
-    The repository proves 18 theorems: all 16 numbered results of the
+    The repository proves 18 theorems covering all 16 numbered results of the
     paper (Theorems 1.1 and 1.2, Lemmas 3.1 to 3.5, Corollaries 3.6 and
     3.7, Theorem 4.1, Corollary 4.2, Lemma 4.3, Corollaries 4.4 and 4.5,
     Lemma 4.6, Proposition 4.7) and two companion statements on the
@@ -170,21 +170,21 @@ fidelity:
     statement assumes the standing assumptions of Section 2 of the paper
     (IsStanding), which are not shown satisfiable in Lean; given them,
     cell systems, the shifted characteristics, the conditioning families
-    and the canonical measure are shown to exist. The repository has
-    four corrections in all: Lemma 3.4, Corollary 4.5, Lemma 4.6 and
-    Proposition 4.7; this entry compares Proposition 4.7 only.
+    and the canonical measure are shown to exist. The repository corrects
+    Lemmas 3.4 and 4.6 and Proposition 4.7. For Corollary 4.5 it proves
+    convergence for bounded G and a liminf lower bound for nonnegative G.
 review:
   status: self-assessed
   notes: >-
     The statements were audited against the paper by Claude Sonnet
     auditors and GPT-6.2 Sol, read back blind from their Lean forms, and
     reviewed blind and separately by GPT-6.3 Astra and Gemini Carbon
-    High, who both approved all 18 statements and confirmed the four
-    corrections before proof work began; at Igor Kortchemski's request,
+    High, who both approved all 18 formal statements before proof work
+    began. At Igor Kortchemski's request,
     GPT-6.3 Astra then reviewed and ratified these approvals and the
-    decisions on corrected readings (21 December 2026). An independent
-    Claude Sonnet audit against the published version confirmed the
-    corrections, and a final fidelity review of each entry passed on 22
+    decisions on corrected readings (21 December 2026). A separate
+    Claude Sonnet audit compared the divergences with the published
+    version, and a final fidelity review of each entry passed on 22
     December 2026. The kernel checks every proof; no human line-by-line
     review of the proofs is claimed. Checks of this entry: the local
     Comparator, leanchecker and NanoDa run of comparator/C.json, CI and
