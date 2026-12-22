@@ -5,7 +5,8 @@
 The CI badge shows the build of the current `main`: the library, the three Challenges and their
 Solutions, and the axioms of the 18 theorems. On 22 December 2026, the full preflight of
 [Palomar](https://github.com/PalomarRegistry), a registry of Lean formalizations, passed on commit
-`6202456` for all three entries: [A](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/50943651528), [B](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/50943664366), [C](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/50943676452). Later commits change documentation only. Details are in the
+`6202456` for the earlier, larger entries ([A](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/50943651528), [B](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/50943664366), [C](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/50943676452)). The entries were then reduced to the main
+results, and their checks are to be run on the current commit. Details are in the
 [report](FORMALIZATION_REPORT.md#verification).
 
 This is a Lean 4 and Mathlib formalization of *On conditioning a self-similar growth-fragmentation
@@ -36,24 +37,26 @@ measure $\mathcal N^-_0$, for $\alpha<0$ (Lemma 4.6 and Proposition 4.7).
 
 Names are in the namespace `GrowthFragmentationArea`. The statements are in
 [Statements](GrowthFragmentationArea/Statements) and the theorems in
-[Results.lean](GrowthFragmentationArea/Results.lean). The table lists the main results; each is
-compared in one of three Palomar entries.
+[Results.lean](GrowthFragmentationArea/Results.lean). The table lists the results of the paper. The
+Palomar entries register the main results only: the "Palomar" column gives the entry that compares
+a result, and "—" marks a result that is proved in the repository but not compared.
 
-| Entry | Paper | Lean | Statement |
+| Palomar | Paper | Lean | Statement |
 | --- | --- | --- | --- |
 | A | Theorem 1.1 | [`theorem1_1`](GrowthFragmentationArea/Statements/Sections13.lean) | $\mathcal P_1(\mathcal A\in dr)=a(r)\,dr$, $a=0$ on $(-\infty,0]$, $a$ smooth on $(0,\infty)$, every $a^{(n)}\to0$ at $0^+$ and at $\infty$ |
 | A | Theorem 1.2 | [`theorem1_2`](GrowthFragmentationArea/Statements/Sections13.lean) | $a(r)\sim c\,(\omega_+/\omega_-)\,r^{-1-\omega_+/\omega_-}$, and $a(r)>0$ for every $r>0$ |
-| A | Lemmas 3.1–3.4 | [`lemma3_1`](GrowthFragmentationArea/Statements/Sections13.lean) to [`lemma3_4`](GrowthFragmentationArea/Statements/Sections13.lean) | size-biased law of $\mathcal A$ under $\mathcal Q^-_1$; decomposition at the first passage above $x$; moment and small-$x$ estimates; discretisation at the supremum (corrected) |
-| A | Lemma 3.5, Corollaries 3.6, 3.7 | [`lemma3_5`](GrowthFragmentationArea/Statements/Sections13.lean), [`corollary3_6`](GrowthFragmentationArea/Statements/Sections13.lean), [`corollary3_7`](GrowthFragmentationArea/Statements/Sections13.lean) | $\mathcal A_x=\sum_ix_i^{\omega_-}\mathcal A_i$ has a density $a(x,\cdot)$, continuous in $x\in\ell^{\omega_-}_+$; $r^{1+\omega_+/\omega_-}a(x,r)$ tends to (3.6), or has liminf at least (3.7), $c(\omega_+/\omega_-)\sum_jx_j^{\omega_+}$ |
+| — | Lemmas 3.1–3.5, Corollaries 3.6, 3.7 | [`lemma3_1`](GrowthFragmentationArea/Statements/Sections13.lean) to [`corollary3_7`](GrowthFragmentationArea/Statements/Sections13.lean) | the first-passage decomposition of Section 3: size-biased law of $\mathcal A$ under $\mathcal Q^-_1$; decomposition at the first passage above $x$; moment and small-$x$ estimates; discretisation at the supremum (Lemma 3.4, corrected); the density $a(x,\cdot)$ of $\mathcal A_x=\sum_ix_i^{\omega_-}\mathcal A_i$, continuous in $x$, and its tail $c(\omega_+/\omega_-)\,r^{-1-\omega_+/\omega_-}\sum_jx_j^{\omega_+}$ (3.6, 3.7) |
 | B | Theorem 4.1 | [`theorem4_1`](GrowthFragmentationArea/Statements/Section4.lean) | $(a(\mathcal B(n),r))_n$ is a $\mathcal G(n)$-martingale with mean $a(r)>0$ |
-| B | Corollary 4.2, Lemma 4.3, Corollary 4.4 | [`corollary4_2`](GrowthFragmentationArea/Statements/Section4.lean), [`lemma4_3`](GrowthFragmentationArea/Statements/Section4.lean), [`corollary4_4`](GrowthFragmentationArea/Statements/Section4.lean) | $\mathcal P_1(\cdot\mid\mathcal A=r)$ exists, is measurable in $r$ and disintegrates $\mathcal P_1$; its scaling in the initial mass; $\mathcal X^{(\mathcal A^{-1/\omega_-})}$ as a mixture |
+| B | Corollary 4.2 | [`corollary4_2`](GrowthFragmentationArea/Statements/Section4.lean) | $\mathcal P_1(\cdot\mid\mathcal A=r)$ exists, is measurable in $r$ and disintegrates $\mathcal P_1$ |
+| — | Lemma 4.3, Corollary 4.4 | [`lemma4_3`](GrowthFragmentationArea/Statements/Section4.lean), [`corollary4_4`](GrowthFragmentationArea/Statements/Section4.lean) | scaling of the conditional laws in the initial mass; $\mathcal X^{(\mathcal A^{-1/\omega_-})}$ as a mixture |
 | B | Corollary 4.5 | [`corollary4_5`](GrowthFragmentationArea/Statements/Section4.lean) | as $r\to\infty$, $a(\mathcal B(n),r)/a(r)\to\mathcal M^+(n)$ in $L^1$, and $\mathcal P_1(\cdot\mid\mathcal A=r)$ on $\mathcal G(n)$ tends to $\mathcal M^+(n)\,\mathcal P_1$ uniformly over events (corrected) |
-| C | Lemma 4.6 | [`lemma4_6`](GrowthFragmentationArea/Statements/Section4.lean) | for $\alpha<0$, $\mathcal N^-_0(\mathcal A>r)=c\,(\omega_+/\omega_\Delta)\,r^{-\omega_\Delta/\omega_-}$, $\omega_\Delta=\omega_+-\omega_-$ (corrected) |
+| — | Lemma 4.6 | [`lemma4_6`](GrowthFragmentationArea/Statements/Section4.lean) | for $\alpha<0$, $\mathcal N^-_0(\mathcal A>r)=c\,(\omega_+/\omega_\Delta)\,r^{-\omega_\Delta/\omega_-}$, $\omega_\Delta=\omega_+-\omega_-$ (corrected) |
 | C | Proposition 4.7 | [`proposition4_7`](GrowthFragmentationArea/Statements/Section4.lean) | $\mathcal N^-_0=c\,(\omega_+/\omega_-)\int_0^\infty\mathcal N^-_0(\cdot\mid\mathcal A=r)\,r^{-1-\omega_\Delta/\omega_-}\,dr$ (corrected) |
 
-Entry C also compares two companion statements, which the paper uses without stating them: the
-canonical measure $\mathcal N^-_0$ exists and is unique (`existsCanonicalMeasure`), and its Eve cell
-has the law $n^-_0$ of the paper (`canonicalEveMarginal`). The
+Two companion statements, which the paper uses without stating them, are also proved: the canonical
+measure $\mathcal N^-_0$ exists and is unique (`existsCanonicalMeasure`, compared in entry C, so that
+Proposition 4.7 is not about a possibly non-existent measure), and its Eve cell has the law
+$n^-_0$ of the paper (`canonicalEveMarginal`, not compared). The
 [report](FORMALIZATION_REPORT.md#result-correspondence) lists all 18 theorems with their hypotheses.
 
 **Corrections.** Four printed statements are corrected. In Lemma 3.4 the post-supremum sum includes
@@ -76,13 +79,11 @@ extension. See the [report](FORMALIZATION_REPORT.md#proofs-and-their-relation-to
 
 **Compared statements.** Three Challenges,
 [GrowthFragmentationAreaChallenge/A.lean](GrowthFragmentationAreaChallenge/A.lean) to
-[GrowthFragmentationAreaChallenge/C.lean](GrowthFragmentationAreaChallenge/C.lean), restate the
-compared results with Mathlib alone, including every definition they use. A local run of the check
-of Lean's Comparator has compared each Challenge with its Solution, on 22 December 2026, on the Lean
-sources of the first public commit: for every entry, the statements and all the constants they reach
-match, the Solution uses only the permitted axioms, and `leanchecker` and NanoDa replay it.
-
-Not formalized: the remarks of the paper.
+[GrowthFragmentationAreaChallenge/C.lean](GrowthFragmentationAreaChallenge/C.lean), restate with
+Mathlib alone, including every definition they use, the results compared in entries A (Theorems 1.1
+and 1.2), B (Theorem 4.1, Corollaries 4.2 and 4.5) and C (`existsCanonicalMeasure`, Proposition 4.7).
+The others are covered by the build and the CI axiom check. The comparisons recorded under
+[Verify](#verify) predate the reduction. Not formalized: the remarks of the paper.
 
 ## Where to start
 
@@ -120,25 +121,21 @@ lake build
 lake build GrowthFragmentationAreaChallenge GrowthFragmentationAreaSolution
 ```
 
-Do not run `lake update`. In VS Code, open the cloned folder itself.
-
-To compare a Challenge with its Solution, run
+Do not run `lake update`. In VS Code, open the cloned folder itself. To compare a Challenge with its Solution, run
 `python3 -I scripts/local_compare.py ../compare-out-A --config comparator/A.json` from the clone,
 and likewise for `B` and `C`. Each output folder must lie outside the clone and be new or empty.
-The script checks three things:
-- the declarations of the configuration match, with every constant they reach;
-- they use only the permitted axioms;
-- the Solution replays in two kernel checkers shipped with Lean, `leanchecker` and NanoDa.
-
-It runs without the sandbox of `lake comparator` and is not an official Palomar report. The
+The script checks that the declarations of the configuration match with every constant they reach,
+that they use only the permitted axioms, and that the Solution replays in two kernel checkers
+shipped with Lean, `leanchecker` and NanoDa. It runs without the sandbox of `lake comparator` and is
+not an official Palomar report. The
 [CI workflow](.github/workflows/lean_action_ci.yml) runs the builds above and checks the axioms of
 the 18 theorems; it does not run the comparison.
 
-Palomar's official full preflight, which the manual
-[Palomar workflow](.github/workflows/palomar.yml) runs for one entry at a time, passed on commit `6202456` on 22 December 2026 for entries
-[A](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/50943651528), [B](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/50943664366), [C](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/50943676452): Lean and con-ron accept every declaration, NanoDa accepts, and the Comparator check
-passes. This preflight is the submitter's check, distinct from Palomar's own verification of a
-submitted commit. The CI run on `6202456` passed the same day.
+Palomar's official full preflight (manual [Palomar workflow](.github/workflows/palomar.yml)) passed
+on commit `6202456` on 22 December 2026 for the earlier, larger entries, as did the local comparison.
+The entries were then reduced to the main results: the preflight, the local comparison and the CI
+run are to be run on the current commit. The preflight is the submitter's check, not Palomar's own
+verification of a submitted commit.
 
 ## How it was made
 

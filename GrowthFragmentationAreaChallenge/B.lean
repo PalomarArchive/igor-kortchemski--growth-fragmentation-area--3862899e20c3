@@ -25,7 +25,7 @@ public import Mathlib.Probability.ProductMeasure
 /-!
 # Growth-fragmentations and the area of Bertoin, Curien and Kortchemski: conditioning on the area
 
-Theorem 4.1, Corollaries 4.2 and 4.4, Lemma 4.3 and Corollary 4.5 (arXiv:1908.07830), restated
+Theorem 4.1 and Corollaries 4.2 and 4.5 (arXiv:1908.07830), restated
 with Mathlib only. Corrections relative to the printed paper: Corollary 4.5 is stated with four
 clauses (the `L¹` convergence of the likelihood ratios, convergence in total variation on `𝒢(n)`,
 convergence for bounded `G`, and the lower bound for `G ≥ 0`) instead of the printed limit for every
@@ -325,10 +325,6 @@ jump). -/
 noncomputable def birthMasses (n : ℕ) (𝒳 : CellSys) : {u : Ulam // u.length = n} × ℕ → ℝ :=
   fun p => negJumpSize (𝒳 p.1.1).1 p.2
 
-/-- The rescaled cell system `𝒳^{(b)}_u(s) = b 𝒳_u(b^α s)` (`E:scalecell`). -/
-noncomputable def scaleSys (α b : ℝ) (𝒳 : CellSys) : CellSys :=
-  fun u => toCPath fun s => b * (𝒳 u).1 ((b ^ α).toNNReal * s)
-
 /-- `K r = 𝒫₁(· | 𝒜 = r)` for `r > 0` (`E:Doob`): `K r` is a probability measure on cell systems
 and, for every `n` and every `B ∈ 𝒢(n)`,
 `K r (B) = a(r)⁻¹ 𝓔₁(a(ℬ(n), r) 𝟙_B)`, where `𝒫₁` is the law of the cell system driven by
@@ -341,10 +337,6 @@ def IsAreaConditioning (α ωm : ℝ) {Ω : Type*} [MeasurableSpace Ω] (μ : Me
         ∫⁻ ω in (fun ω => cellSys α 1 (ξ ω) (ζ ω)) ⁻¹' B,
           ENNReal.ofReal (weightedDensity α ωm μ ξ ζ
             (birthMasses n (cellSys α 1 (ξ ω) (ζ ω))) r) ∂μ
-
-/-- `𝒫_x(· | 𝒜 = r)`: the law of `𝒳^{(x)}` under `𝒫₁(· | 𝒜 = r x^{-ω₋})`. -/
-noncomputable def condLaw (α ωm : ℝ) (K : ℝ → Measure CellSys) (x r : ℝ) : Measure CellSys :=
-  (K (r * x ^ (-ωm))).map (scaleSys α x)
 
 /-- **Theorem 4.1** (`T2`). Under `𝒫₁`, for every `r > 0`, `(a(ℬ(n), r))_{n ≥ 0}` is a
 `𝒢(n)`-martingale with `𝓔₁(a(ℬ(n), r)) = a(r) > 0`. -/
@@ -376,35 +368,6 @@ def Corollary4_2 : Prop :=
       ∀ (f : ℝ → ℝ≥0∞) (G : CellSys → ℝ≥0∞), Measurable f → Measurable G →
         ∫⁻ ω, G (cellSys α 1 (ξ ω) (ζ ω)) * f (area α 1 ωm (ξ ω) (ζ ω)) ∂μ =
           ∫⁻ r in Ioi 0, (∫⁻ 𝒳, G 𝒳 ∂K r) * f r * ENNReal.ofReal (areaDensity α ωm μ ξ ζ r)
-
-/-- **Lemma 4.3** (`L:2B`). For `r, x > 0`, with `𝒫_x(· | 𝒜 = r)` the law of `𝒳^{(x)}` under
-`𝒫₁(· | 𝒜 = r x^{-ω₋})`, for every `n` and every `B ∈ 𝒢(n)`:
-`𝒫_x(B | 𝒜 = r) = x^{ω₋} a(r x^{-ω₋})⁻¹ 𝓔_x(a(ℬ(n), r) 𝟙_B)`. -/
-def Lemma4_3 : Prop :=
-  ∀ (c : Characteristics) (ωm ωp α : ℝ), IsStanding c ωm ωp →
-    ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) (ξ : Ω → Ulam → Path)
-      (ζ : Ω → Ulam → ℝ≥0∞), IsCellDriving c ξ ζ μ →
-    ∀ K : ℝ → Measure CellSys, IsAreaConditioning α ωm μ ξ ζ K →
-    ∀ x r : ℝ, 0 < x → 0 < r → ∀ (n : ℕ) (B : Set CellSys), MeasurableSet[sysGen n] B →
-      condLaw α ωm K x r B =
-        ENNReal.ofReal (x ^ ωm / areaDensity α ωm μ ξ ζ (r * x ^ (-ωm))) *
-          ∫⁻ ω in (fun ω => cellSys α x (ξ ω) (ζ ω)) ⁻¹' B,
-            ENNReal.ofReal (weightedDensity α ωm μ ξ ζ
-              (birthMasses n (cellSys α x (ξ ω) (ζ ω))) r) ∂μ
-
-/-- **Corollary 4.4** (`C4`). The law of the randomly rescaled cell system `𝒳^{(𝒜^{-1/ω₋})}` under
-`𝒫₁` is a mixture of the conditional laws `𝒫_x(· | 𝒜 = 1)`: for every measurable functional
-`G ≥ 0`, `𝓔₁(G(𝒳^{(𝒜^{-1/ω₋})})) = ω₋ ∫_0^∞ a(x^{-ω₋}) 𝓔_x(G(𝒳) | 𝒜 = 1) x^{-1-ω₋} dx`. -/
-def Corollary4_4 : Prop :=
-  ∀ (c : Characteristics) (ωm ωp α : ℝ), IsStanding c ωm ωp →
-    ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) (ξ : Ω → Ulam → Path)
-      (ζ : Ω → Ulam → ℝ≥0∞), IsCellDriving c ξ ζ μ →
-    ∀ K : ℝ → Measure CellSys, IsAreaConditioning α ωm μ ξ ζ K →
-    ∀ G : CellSys → ℝ≥0∞, Measurable G →
-      ∫⁻ ω, G (scaleSys α (area α 1 ωm (ξ ω) (ζ ω) ^ (-1 / ωm)) (cellSys α 1 (ξ ω) (ζ ω))) ∂μ =
-        ENNReal.ofReal ωm * ∫⁻ x in Ioi 0,
-          ENNReal.ofReal (areaDensity α ωm μ ξ ζ (x ^ (-ωm))) *
-            (∫⁻ 𝒳, G 𝒳 ∂condLaw α ωm K x 1) * ENNReal.ofReal (x ^ (-1 - ωm))
 
 /-- **Corollary 4.5** (`C5`), corrected. Fix `n ≥ 0` and write `𝓜⁺(n) = ∑_{|u| = n+1} 𝒳_u(0)^{ω₊}`.
 (i) `a(ℬ(n), r) / a(r) → 𝓜⁺(n)` in `L¹(𝒫₁)` as `r → ∞`;
@@ -444,12 +407,6 @@ theorem theorem4_1 : Theorem4_1 := by
   sorry
 
 theorem corollary4_2 : Corollary4_2 := by
-  sorry
-
-theorem lemma4_3 : Lemma4_3 := by
-  sorry
-
-theorem corollary4_4 : Corollary4_4 := by
   sorry
 
 theorem corollary4_5 : Corollary4_5 := by

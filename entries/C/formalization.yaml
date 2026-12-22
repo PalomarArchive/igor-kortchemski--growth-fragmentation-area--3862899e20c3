@@ -6,59 +6,54 @@ project:
     Lean 4 formalization of "On conditioning a self-similar
     growth-fragmentation by its intrinsic area" by Jean Bertoin, Nicolas
     Curien and Igor Kortchemski (Ann. Inst. H. Poincare Probab. Statist.
-    57 (2021), no. 2), which proves all 16 numbered results of the paper,
-    self-contained, with two companion statements on the canonical
-    measure. This entry, C of three, compares Lemma 4.6 and Proposition
-    4.7, with two companion statements on the canonical measure, which the
-    paper uses without stating them. Setting: characteristics (sigma^2, d,
-    Lambda) of a Levy process; Psi(q) = sigma^2 q^2/2 + d q + integral of
-    (e^{qy} - 1 + q(1 - e^y)) Lambda(dy) and kappa(q) = Psi(q) + integral
-    over y < 0 of (1 - e^y)^q Lambda(dy), with values in (-infinity,
-    infinity]. Standing assumptions (IsStanding, those of Section 2 of the
-    paper): no killing, Lambda carried by (-infinity, 0) with infinite
-    total mass, 0 < omega- < omega+, kappa(omega-) = kappa(omega+) = 0,
-    kappa has a finite right derivative at omega-, and kappa(omega+ + eps)
-    < infinity for some eps > 0; they are hypotheses of every statement,
+    57 (2021), no. 2), which proves all 16 numbered results of the
+    paper, self-contained, with two companion statements on the
+    canonical measure. The Palomar entries register the main results
+    only; the other statements are proved in the repository. This entry,
+    C of three, compares Proposition 4.7 on the canonical measure, with
+    the companion statement existsCanonicalMeasure, which the paper uses
+    without stating it. Setting: characteristics (sigma^2, d, Lambda) of
+    a Levy process; Psi(q) = sigma^2 q^2/2 + d q + integral of (e^{qy} -
+    1 + q(1 - e^y)) Lambda(dy) and kappa(q) = Psi(q) + integral over y <
+    0 of (1 - e^y)^q Lambda(dy), with values in (-infinity, infinity].
+    Standing assumptions (IsStanding, those of Section 2 of the paper):
+    no killing, Lambda carried by (-infinity, 0) with infinite total
+    mass, 0 < omega- < omega+, kappa(omega-) = kappa(omega+) = 0, kappa
+    has a finite right derivative at omega-, and kappa(omega+ + eps) <
+    infinity for some eps > 0; they are hypotheses of every statement,
     as in the paper, and are not shown satisfiable in Lean. The cell
-    process of index alpha (any real number unless stated) started from x
-    > 0 is the Lamperti transform of the Levy process; the
+    process of index alpha (any real number unless stated) started from
+    x > 0 is the Lamperti transform of the Levy process; the
     growth-fragmentation is built from a cell system with independent
     drivers indexed by the Ulam tree, each daughter born at a negative
     jump of its mother with the size of the jump (jumps ranked by
-    decreasing size, then decreasing time), and every statement holds for
-    every such cell system on every probability space. The intrinsic area
-    A is the limit of the sums of X_u(0)^{omega-} over the generations;
-    P_1 is the law of the system started from 1; c is any constant with
-    P_1(A > r) ~ c r^{-omega+/omega-}, which exists, is positive and is
-    unique (Theorem 1.2); omega_Delta = omega+ - omega-. Densities are
-    derivatives of distribution functions. Phi-(q) = kappa(omega- + q) and
-    Phi+(q) = kappa(omega+ + q) for q >= 0; cm, cp are any characteristics
-    with these exponents, and eta-, eta+ Levy processes with them. A
-    marked sum of eta over a time window is the sum of |Delta
-    e^{eta}(t)|^{omega-} A_t over the negative jumps of e^{eta} in the
-    window, with marks A_t i.i.d. with the law of A under P_1 and
-    independent of eta. Here alpha < 0. A canonical measure N
-    (IsCanonicalMeasure, the paper's N-_0) is a sigma-finite measure on
-    cell systems under which the Eve cell has a positive lifetime and
-    which, on {lifetime of the Eve cell > t} for every t > 0, is the law
-    of the cell system whose Eve cell follows, up to time t, the entrance
-    law Q+_0 from 0 of the cell process with exponent Phi+ and index
-    alpha, weighted by X(t)^{-omega_Delta}, then from X(t) the cell
-    process with exponent Phi- and index alpha, the other cells following
-    the ordinary dynamics, the three ingredients independent. Companion
-    existsCanonicalMeasure: a canonical measure exists, and it is unique.
-    Companion canonicalEveMarginal: for every canonical measure N, every
-    entrance law Q+_0, t > 0 and every event B of the history of a path up
-    to t, N(Eve cell in B, lifetime > t) = Q+_0[X(t)^{-omega_Delta} 1_B],
-    the paper's definition of n-_0. Lemma 4.6 (corrected): for every
-    canonical measure N and r > 0, N(A > r) = c (omega+/omega_Delta)
-    r^{-omega_Delta/omega-}, the area A taken in [0, infinity].
-    Proposition 4.7 (corrected): with N(. | A = r) the image of (c
+    decreasing size, then decreasing time), and every statement holds
+    for every such cell system on every probability space. The intrinsic
+    area A is the limit of the sums of X_u(0)^{omega-} over the
+    generations; P_1 is the law of the system started from 1; c is any
+    constant with P_1(A > r) ~ c r^{-omega+/omega-}, which exists, is
+    positive and is unique (Theorem 1.2). omega_Delta = omega+ - omega-. Phi-(q) =
+    kappa(omega- + q) and Phi+(q) = kappa(omega+ + q) for q >= 0; cm, cp
+    are any characteristics with these exponents. Here alpha < 0. A
+    canonical measure N (IsCanonicalMeasure, the paper's N-_0) is a
+    sigma-finite measure on cell systems under which the Eve cell has a
+    positive lifetime and which, on {lifetime of the Eve cell > t} for
+    every t > 0, is the law of the cell system whose Eve cell follows,
+    up to time t, the entrance law Q+_0 from 0 of the cell process with
+    exponent Phi+ and index alpha, weighted by X(t)^{-omega_Delta}, then
+    from X(t) the cell process with exponent Phi- and index alpha, the
+    other cells following the ordinary dynamics, the three ingredients
+    independent. Companion existsCanonicalMeasure: a canonical measure
+    exists, and it is unique. Proposition 4.7 (corrected): for every
+    canonical measure N, with N(. | A = r) the image of (c
     omega+/omega_Delta)^{-1} N(. ; A > 1) by the rescaling X ->
-    X^((r/A)^{1/omega-}): N(A = 0) = N(A = infinity) = 0; for r > 0, N(. |
-    A = r) is a probability measure carried by {A = r}, measurable in r;
-    and for every measurable B, N(B) = c (omega+/omega-) times the
+    X^((r/A)^{1/omega-}): N(A = 0) = N(A = infinity) = 0; for r > 0, N(.
+    | A = r) is a probability measure carried by {A = r}, measurable in
+    r; and for every measurable B, N(B) = c (omega+/omega-) times the
     integral over r > 0 of N(B | A = r) r^{-1-omega_Delta/omega-} dr.
+    The normalising constant c omega+/omega_Delta is that of the tail of
+    the area under N, c (omega+/omega_Delta) r^{-omega_Delta/omega-}
+    (Lemma 4.6, proved in the repository).
   authors:
     - Igor Kortchemski
   license: Apache-2.0
@@ -102,13 +97,15 @@ status:
     paper (Theorems 1.1 and 1.2, Lemmas 3.1 to 3.5, Corollaries 3.6 and
     3.7, Theorem 4.1, Corollary 4.2, Lemma 4.3, Corollaries 4.4 and 4.5,
     Lemma 4.6, Proposition 4.7) and two companion statements on the
-    canonical measure (existsCanonicalMeasure, canonicalEveMarginal), with
-    no cited result assumed. This entry compares 4 of them, listed in
-    comparator/C.json and restated in
+    canonical measure (existsCanonicalMeasure, canonicalEveMarginal),
+    with no cited result assumed. The Palomar entries register the main
+    results only. This entry compares 2 of them, existsCanonicalMeasure
+    and Proposition 4.7, listed in comparator/C.json and restated in
     GrowthFragmentationAreaChallenge/C.lean with Mathlib imports only.
-    Lemma 4.6 and Proposition 4.7 are in corrected form (the constant c
-    omega+/omega_Delta; the exponent -1 - omega_Delta/omega-). The other
-    results are compared in the other two entries. The remarks of the
+    Proposition 4.7 is in corrected form (the exponent -1 -
+    omega_Delta/omega-, and the constants of the corrected Lemma 4.6,
+    proved in the repository). The other results are proved in the
+    repository and are not compared in this entry. The remarks of the
     paper are not formalized.
   # The sorries of the Challenges are deliberate and are not counted here.
   sorry_count: 0
@@ -116,16 +113,6 @@ status:
   axioms: [propext, Classical.choice, Quot.sound]
   main_results:
     - declaration: GrowthFragmentationArea.existsCanonicalMeasure
-      file: GrowthFragmentationArea/Results.lean
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      comparator_config: comparator/C.json
-    - declaration: GrowthFragmentationArea.canonicalEveMarginal
-      file: GrowthFragmentationArea/Results.lean
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      comparator_config: comparator/C.json
-    - declaration: GrowthFragmentationArea.lemma4_6
       file: GrowthFragmentationArea/Results.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
@@ -166,44 +153,48 @@ automation:
     proofs is claimed.
 fidelity:
   divergences: >-
-    As FORMALIZATION_REPORT.md records. Corrections in this entry: Lemma
-    4.6 is printed with the constant c; Lean has c omega+/omega_Delta,
-    which Lemma 3.1 gives at the last step of the paper's proof.
-    Proposition 4.7 is printed with the exponent -1 + omega_Delta/omega-,
-    the constant c omega_Delta/omega- and the normalisation c^{-1}; Lean
-    has the exponent -1 - omega_Delta/omega- (with +, the integral
-    diverges at infinity while N(A > R) is finite), and, following the
-    corrected Lemma 4.6, the constant c omega+/omega- and the
-    normalisation (c omega+/omega_Delta)^{-1}; Lean adds N(A in {0,
-    infinity}) = 0 and the measurability in r. The paper states neither
-    the existence nor the uniqueness of N-_0; the companion
-    existsCanonicalMeasure asserts both. Lemma 4.6 uses the area in [0,
-    infinity] while Proposition 4.7 rescales with the real-valued area,
-    which is harmless since N(A = infinity) = 0 is part of Proposition
-    4.7. Every statement assumes the standing assumptions of Section 2 of
-    the paper (IsStanding), which are not shown satisfiable in Lean; given
-    them, cell systems, the shifted characteristics, marked drivers, the
-    conditioning families and the canonical measure are shown to exist.
-    The repository has four corrections in all: Lemma 3.4, Corollary 4.5,
-    Lemma 4.6 and Proposition 4.7.
+    As FORMALIZATION_REPORT.md records. Corrections in this entry:
+    Proposition 4.7 is printed with the exponent -1 +
+    omega_Delta/omega-, the constant c omega_Delta/omega- and the
+    normalisation c^{-1}; Lean has the exponent -1 - omega_Delta/omega-
+    (with +, the integral diverges at infinity while N(A > R) is
+    finite), and, following the corrected tail of Lemma 4.6 (printed
+    with the constant c; Lean, proved in the repository, has c
+    omega+/omega_Delta, which Lemma 3.1 gives at the last step of the
+    paper's proof), the constant c omega+/omega- and the normalisation
+    (c omega+/omega_Delta)^{-1}; Lean adds N(A in {0, infinity}) = 0 and
+    the measurability in r. The paper states neither the existence nor
+    the uniqueness of N-_0; the companion existsCanonicalMeasure asserts
+    both. Proposition 4.7 rescales with the real-valued area, which is
+    harmless since N(A = infinity) = 0 is part of Proposition 4.7. Every
+    statement assumes the standing assumptions of Section 2 of the paper
+    (IsStanding), which are not shown satisfiable in Lean; given them,
+    cell systems, the shifted characteristics, the conditioning families
+    and the canonical measure are shown to exist. The repository has
+    four corrections in all: Lemma 3.4, Corollary 4.5, Lemma 4.6 and
+    Proposition 4.7; this entry compares Proposition 4.7 only.
 review:
   status: self-assessed
   notes: >-
     The statements were audited against the paper by Claude Sonnet
     auditors and GPT-6.2 Sol, read back blind from their Lean forms, and
-    reviewed blind and separately by GPT-6.3 Astra and Gemini Carbon High,
-    who both approved all 18 statements and confirmed the four corrections
-    before proof work began; at Igor Kortchemski's request, GPT-6.3 Astra
-    then reviewed and ratified these approvals and the decisions on
-    corrected readings (21 December 2026). An independent Claude Sonnet
-    audit against the published version confirmed the corrections, and a
-    final fidelity review of each entry passed on 22 December 2026. The
-    kernel checks every proof; no human line-by-line review of the proofs
-    is claimed. Checks of this entry: the local Comparator, leanchecker
-    and NanoDa run of comparator/C.json passed on 22 December 2026, on the
-    Lean sources of the first public commit (6202456); CI and Palomar's
-    official full preflight of this entry (pipeline d066dab) passed on
-    6202456 on 22 December 2026. Later commits change documentation only.
+    reviewed blind and separately by GPT-6.3 Astra and Gemini Carbon
+    High, who both approved all 18 statements and confirmed the four
+    corrections before proof work began; at Igor Kortchemski's request,
+    GPT-6.3 Astra then reviewed and ratified these approvals and the
+    decisions on corrected readings (21 December 2026). An independent
+    Claude Sonnet audit against the published version confirmed the
+    corrections, and a final fidelity review of each entry passed on 22
+    December 2026. The kernel checks every proof; no human line-by-line
+    review of the proofs is claimed. Checks of this entry: the local
+    Comparator, leanchecker and NanoDa run of comparator/C.json, CI and
+    Palomar's official full preflight of this entry (pipeline d066dab)
+    passed on 22 December 2026 on the earlier commits 6202456 and
+    2746c0a, when the entry compared 4 declarations,
+    existsCanonicalMeasure, canonicalEveMarginal, Lemma 4.6 and
+    Proposition 4.7. The entry was reduced afterwards to the
+    declarations listed in comparator/C.json; the local Comparator run,
+    CI and the Palomar preflight are to be run on this commit.
 alignment:
   namespace: GrowthFragmentationArea
   statements:
@@ -212,16 +203,6 @@ alignment:
       module: GrowthFragmentationArea.Statements.Section4
       status: proved
       note: 'Existence and uniqueness of N-_0, not stated in the paper; added; compared'
-    - source: 'Section 4.3, definition of n-_0'
-      lean: GrowthFragmentationArea.canonicalEveMarginal
-      module: GrowthFragmentationArea.Statements.Section4
-      status: proved
-      note: 'Law of the Eve cell under N-_0; added; compared'
-    - source: 'Lemma 4.6'
-      lean: GrowthFragmentationArea.lemma4_6
-      module: GrowthFragmentationArea.Statements.Section4
-      status: proved
-      note: 'Tail of the area under N-_0, constant c omega+/omega_Delta (corrected); compared'
     - source: 'Proposition 4.7'
       lean: GrowthFragmentationArea.proposition4_7
       module: GrowthFragmentationArea.Statements.Section4

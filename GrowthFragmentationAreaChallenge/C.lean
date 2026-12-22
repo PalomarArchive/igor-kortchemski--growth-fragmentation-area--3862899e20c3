@@ -25,13 +25,13 @@ public import Mathlib.Probability.ProductMeasure
 /-!
 # Growth-fragmentations and the area of Bertoin, Curien and Kortchemski: the canonical measure
 
-Two companion statements drawn from the prose of Section 4.3, not numbered in the paper (the existence
-and uniqueness of the canonical measure `𝒩⁻₀`; the law `n⁻₀` of its Eve cell, `defn-`), then
-Lemma 4.6 and Proposition 4.7 (arXiv:1908.07830), restated with Mathlib only. `𝒩⁻₀` is encoded by the
+A companion statement drawn from the prose of Section 4.3, not numbered in the paper (the existence
+and uniqueness of the canonical measure `𝒩⁻₀`), then Proposition 4.7 (arXiv:1908.07830), restated
+with Mathlib only. `𝒩⁻₀` is encoded by the
 splice characterization `IsCanonicalMeasure`: up to time `t` the Eve cell follows `Q⁺₀` weighted by
 `X(t)^{-ω_Δ}`, then the dynamics `(Φ⁻, α)` from `X(t)`, the other cells being ordinary; its
 uniqueness is an addition to the paper. Corrections relative to the printed
-paper: in Lemma 4.6 the constant is `c ω₊/(ω₊ - ω₋)`; in Proposition 4.7 the normalisation is by
+paper: in Proposition 4.7 the normalisation is by
 `c ω₊/(ω₊ - ω₋)` and the density exponent is `-1 - (ω₊ - ω₋)/ω₋`, and the statement adds
 `𝒩⁻₀(𝒜 ∈ {0, ∞}) = 0` and the measurability in `r`.
 Encodings: `IsStanding` packages the standing assumptions of Section 2; densities are derivatives of
@@ -236,11 +236,6 @@ open scoped ENNReal NNReal
 def Characteristics.IsShiftOf (c' c : Characteristics) (ω : ℝ) : Prop :=
   ∀ q : ℝ, 0 ≤ q → c'.Psi q = c.kappa (q + ω)
 
-/-- The natural filtration `σ(X(s) : s ≤ t)` of a random path `X`. -/
-@[instance_reducible]
-noncomputable def pathFiltration {Ω : Type*} (X : Ω → Path) (t : ℝ≥0) : MeasurableSpace Ω :=
-  ⨆ s ≤ t, MeasurableSpace.comap (fun ω => X ω s) inferInstance
-
 /-- `Z` has the law `Q_0` of the entrance from `0` of the cell process with characteristics
 `(c', α)`: `Z` is càdlàg, and its finite-dimensional laws are the weak limits as `x → 0⁺` of those of
 the cell process started from `x` (driven by any driver of `c'`). -/
@@ -375,32 +370,6 @@ def ExistsCanonicalMeasure : Prop :=
     ∀ N N' : Measure CellSys, IsCanonicalMeasure c cm cp α ωm ωp N →
       IsCanonicalMeasure c cm cp α ωm ωp N' → N = N'
 
-/-- Companion statement (`defn-`): under the canonical measure, the trajectory of the Eve cell is
-distributed according to `n⁻₀`, that is `n⁻₀(B, ζ > t) = Q⁺₀(X(t)^{-ω_Δ} 𝟙_B)` for every event `B`
-of the history up to `t`, with `Q⁺₀` the entrance law of the SSMP with characteristics
-`(Φ⁺, α)`. -/
-def CanonicalEveMarginal : Prop :=
-  ∀ (c cm cp : Characteristics) (ωm ωp α : ℝ), IsStanding c ωm ωp → cm.IsShiftOf c ωm →
-    cp.IsShiftOf c ωp → α < 0 →
-    ∀ N : Measure CellSys, IsCanonicalMeasure c cm cp α ωm ωp N →
-    ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) (Z : Ω → Path), IsEntranceLaw cp α Z μ →
-    ∀ t : ℝ≥0, 0 < t → ∀ B : Set Path, MeasurableSet[pathFiltration (fun f : Path => f) t] B →
-      N {𝒳 | (𝒳 []).1 ∈ B ∧ (t : ℝ≥0∞) < pathLifetime (𝒳 []).1} =
-        ∫⁻ ω in Z ⁻¹' B, ENNReal.ofReal (Z ω t ^ (-(ωp - ωm))) ∂μ
-
-/-- **Lemma 4.6** (`L1`), corrected constant. For `α < 0`, the tail of the intrinsic area under the
-canonical measure is `𝒩⁻₀(𝒜 > r) = c (ω₊/ω_Δ) r^{-ω_Δ/ω₋}` for every `r > 0`, with `c` the
-constant of `E:tailA`. -/
-def Lemma4_6 : Prop :=
-  ∀ (c cm cp : Characteristics) (ωm ωp α : ℝ), IsStanding c ωm ωp → cm.IsShiftOf c ωm →
-    cp.IsShiftOf c ωp → α < 0 →
-    ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) (ξ : Ω → Ulam → Path)
-      (ζ : Ω → Ulam → ℝ≥0∞), IsCellDriving c ξ ζ μ →
-    ∀ C : ℝ, IsTailConstant α ωm ωp μ ξ ζ C →
-    ∀ N : Measure CellSys, IsCanonicalMeasure c cm cp α ωm ωp N →
-    ∀ r : ℝ, 0 < r →
-      N {𝒳 | ENNReal.ofReal r < sysAreaE ωm 𝒳} = ENNReal.ofReal (C * (ωp / (ωp - ωm)) * r ^ (-((ωp - ωm) / ωm)))
-
 /-- **Proposition 4.7** (`P2`), corrected. For `α < 0` and `r > 0`, let `𝒩⁻₀(· | 𝒜 = r)` be the
 image of `𝒩⁻₀(· | 𝒜 > 1) = (c ω₊/ω_Δ)⁻¹ 𝒩⁻₀(·, 𝒜 > 1)` by `𝒳 ↦ 𝒳^{(β)}`, `β = (r/𝒜)^{1/ω₋}`.
 Then `𝒩⁻₀(𝒜 = 0) = 𝒩⁻₀(𝒜 = ∞) = 0`, `𝒩⁻₀(· | 𝒜 = r)` is a probability measure carried by
@@ -428,12 +397,6 @@ end GrowthFragmentationArea
 namespace GrowthFragmentationArea
 
 theorem existsCanonicalMeasure : ExistsCanonicalMeasure := by
-  sorry
-
-theorem canonicalEveMarginal : CanonicalEveMarginal := by
-  sorry
-
-theorem lemma4_6 : Lemma4_6 := by
   sorry
 
 theorem proposition4_7 : Proposition4_7 := by

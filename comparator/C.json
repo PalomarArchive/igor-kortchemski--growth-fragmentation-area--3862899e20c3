@@ -3,8 +3,6 @@
   "solution_module": "GrowthFragmentationAreaSolution.C",
   "theorem_names": [
     "GrowthFragmentationArea.existsCanonicalMeasure",
-    "GrowthFragmentationArea.canonicalEveMarginal",
-    "GrowthFragmentationArea.lemma4_6",
     "GrowthFragmentationArea.proposition4_7"
   ],
   "definition_names": [],

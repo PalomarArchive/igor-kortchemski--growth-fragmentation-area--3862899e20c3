@@ -6,71 +6,39 @@ project:
     Lean 4 formalization of "On conditioning a self-similar
     growth-fragmentation by its intrinsic area" by Jean Bertoin, Nicolas
     Curien and Igor Kortchemski (Ann. Inst. H. Poincare Probab. Statist.
-    57 (2021), no. 2), which proves all 16 numbered results of the paper,
-    self-contained, with two companion statements on the canonical
-    measure. This entry, A of three, compares Theorems 1.1 and 1.2, Lemmas
-    3.1 to 3.5 and Corollaries 3.6 and 3.7. Setting: characteristics
-    (sigma^2, d, Lambda) of a Levy process; Psi(q) = sigma^2 q^2/2 + d q +
-    integral of (e^{qy} - 1 + q(1 - e^y)) Lambda(dy) and kappa(q) = Psi(q)
-    + integral over y < 0 of (1 - e^y)^q Lambda(dy), with values in
-    (-infinity, infinity]. Standing assumptions (IsStanding, those of
-    Section 2 of the paper): no killing, Lambda carried by (-infinity, 0)
-    with infinite total mass, 0 < omega- < omega+, kappa(omega-) =
-    kappa(omega+) = 0, kappa has a finite right derivative at omega-, and
-    kappa(omega+ + eps) < infinity for some eps > 0; they are hypotheses
-    of every statement, as in the paper, and are not shown satisfiable in
-    Lean. The cell process of index alpha (any real number unless stated)
-    started from x > 0 is the Lamperti transform of the Levy process; the
+    57 (2021), no. 2), which proves all 16 numbered results of the
+    paper, self-contained, with two companion statements on the
+    canonical measure. The Palomar entries register the main results
+    only; the other statements are proved in the repository. This entry,
+    A of three, compares Theorems 1.1 and 1.2, on the law of the
+    intrinsic area. Setting: characteristics (sigma^2, d, Lambda) of a
+    Levy process; Psi(q) = sigma^2 q^2/2 + d q + integral of (e^{qy} - 1
+    + q(1 - e^y)) Lambda(dy) and kappa(q) = Psi(q) + integral over y < 0
+    of (1 - e^y)^q Lambda(dy), with values in (-infinity, infinity].
+    Standing assumptions (IsStanding, those of Section 2 of the paper):
+    no killing, Lambda carried by (-infinity, 0) with infinite total
+    mass, 0 < omega- < omega+, kappa(omega-) = kappa(omega+) = 0, kappa
+    has a finite right derivative at omega-, and kappa(omega+ + eps) <
+    infinity for some eps > 0; they are hypotheses of every statement,
+    as in the paper, and are not shown satisfiable in Lean. The cell
+    process of index alpha (any real number unless stated) started from
+    x > 0 is the Lamperti transform of the Levy process; the
     growth-fragmentation is built from a cell system with independent
     drivers indexed by the Ulam tree, each daughter born at a negative
     jump of its mother with the size of the jump (jumps ranked by
-    decreasing size, then decreasing time), and every statement holds for
-    every such cell system on every probability space. The intrinsic area
-    A is the limit of the sums of X_u(0)^{omega-} over the generations;
-    P_1 is the law of the system started from 1; c is any constant with
-    P_1(A > r) ~ c r^{-omega+/omega-}, which exists, is positive and is
-    unique (Theorem 1.2); omega_Delta = omega+ - omega-. Densities are
-    derivatives of distribution functions. Phi-(q) = kappa(omega- + q) and
-    Phi+(q) = kappa(omega+ + q) for q >= 0; cm, cp are any characteristics
-    with these exponents, and eta-, eta+ Levy processes with them. A
-    marked sum of eta over a time window is the sum of |Delta
-    e^{eta}(t)|^{omega-} A_t over the negative jumps of e^{eta} in the
-    window, with marks A_t i.i.d. with the law of A under P_1 and
-    independent of eta. Theorem 1.1: the law of A under P_1 is a
-    probability measure with density a, the derivative of its distribution
-    function; a = 0 on (-infinity, 0], a is smooth on (0, infinity), and
-    every derivative of a tends to 0 at 0+ and at infinity. Theorem 1.2:
-    (i) a(r) ~ c (omega+/omega-) r^{-1-omega+/omega-} as r tends to
-    infinity; (ii) a(r) > 0 for every r > 0. Lemma 3.1: if eta- is
-    independent of the cell drivers, the area of the system whose Eve cell
-    is the cell process with exponent Phi- and index alpha started from 1
-    (law Q-_1), and every marked sum A- of eta- over [0, infinity), have
-    the law r a(r) dr, and Q-_1(A > r) ~ c (omega+/omega_Delta)
-    r^{-omega_Delta/omega-}. Lemma 3.2: for x > 0, with t-+(x) the first
-    passage time of eta-+ above x and A+(x) the marked sum of eta+ over
-    [0, t+(x)), the law of A- restricted to {t-(x) < infinity} is P(t-(x)
-    < infinity) times the law of A+(x) + e^{x omega-} A-, the two terms
-    independent. Lemma 3.3: for 1 <= p < omega+/omega-, (i) E[A+(x)^p] <=
-    K x for some K and all small x > 0; (ii) R^p times the limsup as x
-    tends to 0+ of x^{-1} P(A+(x) > R - e^{x omega-} A- >= 0) tends to 0
-    as R tends to infinity. Lemma 3.4 (corrected): with S the supremum of
-    eta-, v the first time it is reached and Avec = e^{-omega- S} times
-    the marked sum of eta- over [v, infinity), the jump at v included: (i)
-    P(A- > r | S <= x) tends to P(Avec > r) as x tends to 0+, for r > 0;
-    (ii) for r > 0, x^{-1} P(A+(x) > r - e^{x omega-} A- >= 0) has a limit
-    L as x tends to 0+, and r omega- r a(r) = omega_Delta (P(A- > r) -
-    P(Avec > r)) - L; (iii) r^{omega_Delta/omega-} P(Avec > r) tends to 0.
-    Lemma 3.5: for x in l^{omega-}_+ (nonnegative, sum of x_i^{omega-}
-    finite), x nonzero, A_x = sum of x_i^{omega-} A_i (A_i i.i.d. copies
-    of A) has a density a(x, .), 0 on (-infinity, 0], continuous on (0,
-    infinity), tending to 0 at 0+ and at infinity, and for every eps > 0
-    there is delta > 0 such that sup over r > 0 of |a(y, r) - a(x, r)| <
-    eps whenever y is nonzero in l^{omega-}_+ with sum of |x_i^{omega-} -
-    y_i^{omega-}| < delta. Corollary 3.6: if moreover x has finitely many
-    positive terms, r^{1+omega+/omega-} a(x, r) tends to c (omega+/omega-)
-    times the sum of x_j^{omega+}. Corollary 3.7: for every such x, the
-    liminf of r^{1+omega+/omega-} a(x, r) is at least c (omega+/omega-)
-    times the sum of x_j^{omega+}.
+    decreasing size, then decreasing time), and every statement holds
+    for every such cell system on every probability space. The intrinsic
+    area A is the limit of the sums of X_u(0)^{omega-} over the
+    generations; P_1 is the law of the system started from 1; c is any
+    constant with P_1(A > r) ~ c r^{-omega+/omega-}, which exists, is
+    positive and is unique (Theorem 1.2). Densities are derivatives of
+    distribution functions. Theorem 1.1: the law of A under P_1 is a
+    probability measure with density a, the derivative of its
+    distribution function; a = 0 on (-infinity, 0], a is smooth on (0,
+    infinity), and every derivative of a tends to 0 at 0+ and at
+    infinity. Theorem 1.2: (i) a(r) ~ c (omega+/omega-)
+    r^{-1-omega+/omega-} as r tends to infinity; (ii) a(r) > 0 for every
+    r > 0.
   authors:
     - Igor Kortchemski
   license: Apache-2.0
@@ -114,14 +82,13 @@ status:
     paper (Theorems 1.1 and 1.2, Lemmas 3.1 to 3.5, Corollaries 3.6 and
     3.7, Theorem 4.1, Corollary 4.2, Lemma 4.3, Corollaries 4.4 and 4.5,
     Lemma 4.6, Proposition 4.7) and two companion statements on the
-    canonical measure (existsCanonicalMeasure, canonicalEveMarginal), with
-    no cited result assumed. This entry compares 9 of them, listed in
-    comparator/A.json and restated in
+    canonical measure (existsCanonicalMeasure, canonicalEveMarginal),
+    with no cited result assumed. The Palomar entries register the main
+    results only. This entry compares 2 of them, Theorems 1.1 and 1.2,
+    listed in comparator/A.json and restated in
     GrowthFragmentationAreaChallenge/A.lean with Mathlib imports only.
-    Lemma 3.4 is in corrected form (the jump at the time of the supremum
-    is included, and the limit in (ii) exists). The other results are
-    compared in the other two entries. The remarks of the paper are not
-    formalized.
+    The other results are proved in the repository and are not compared
+    in this entry. The remarks of the paper are not formalized.
   # The sorries of the Challenges are deliberate and are not counted here.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -133,41 +100,6 @@ status:
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator/A.json
     - declaration: GrowthFragmentationArea.theorem1_2
-      file: GrowthFragmentationArea/Results.lean
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      comparator_config: comparator/A.json
-    - declaration: GrowthFragmentationArea.lemma3_1
-      file: GrowthFragmentationArea/Results.lean
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      comparator_config: comparator/A.json
-    - declaration: GrowthFragmentationArea.lemma3_2
-      file: GrowthFragmentationArea/Results.lean
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      comparator_config: comparator/A.json
-    - declaration: GrowthFragmentationArea.lemma3_3
-      file: GrowthFragmentationArea/Results.lean
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      comparator_config: comparator/A.json
-    - declaration: GrowthFragmentationArea.lemma3_4
-      file: GrowthFragmentationArea/Results.lean
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      comparator_config: comparator/A.json
-    - declaration: GrowthFragmentationArea.lemma3_5
-      file: GrowthFragmentationArea/Results.lean
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      comparator_config: comparator/A.json
-    - declaration: GrowthFragmentationArea.corollary3_6
-      file: GrowthFragmentationArea/Results.lean
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      comparator_config: comparator/A.json
-    - declaration: GrowthFragmentationArea.corollary3_7
       file: GrowthFragmentationArea/Results.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
@@ -203,45 +135,43 @@ automation:
     proofs is claimed.
 fidelity:
   divergences: >-
-    As FORMALIZATION_REPORT.md records. Corrections in this entry: in
-    Lemma 3.4 the post-supremum sum Avec includes the jump at the time v
-    of the supremum (the paper indexes by t > 0; its own convention one
-    paragraph earlier is t >= 0 with the left limit 0 at time 0, and the
-    jump occurs when eta- has bounded variation), and (ii) asserts that
-    the limit exists where the paper writes a limsup; the proof of (i) in
-    arXiv v1 writes e^x for e^{x omega-}. Conventions: densities are
-    derivatives of distribution functions (0 where not differentiable);
-    areas and marked sums computed in [0, infinity] are converted to real
-    numbers (0 when infinite), which matters only on null sets; Theorem
-    1.1 also asserts that the law of A is a probability measure and states
-    the regularity as smoothness on (0, infinity) with all derivatives
-    vanishing at 0+ and at infinity; Lemma 3.2 states the conditional law
-    unnormalised; jumps are ranked by decreasing size, then decreasing
-    time, where the paper fixes some deterministic procedure. Every
-    statement assumes the standing assumptions of Section 2 of the paper
+    As FORMALIZATION_REPORT.md records. This entry compares no corrected
+    statement. Conventions: densities are derivatives of distribution
+    functions (0 where not differentiable); the area is computed in [0,
+    infinity] and converted to a real number (0 when infinite), which
+    matters only on null sets; Theorem 1.1 also asserts that the law of
+    A is a probability measure and states the regularity as smoothness
+    on (0, infinity) with all derivatives vanishing at 0+ and at
+    infinity; jumps are ranked by decreasing size, then decreasing time,
+    where the paper fixes some deterministic procedure. Every statement
+    assumes the standing assumptions of Section 2 of the paper
     (IsStanding), which are not shown satisfiable in Lean; given them,
-    cell systems, the shifted characteristics, marked drivers, the
-    conditioning families and the canonical measure are shown to exist.
-    The repository has four corrections in all: Lemma 3.4, Corollary 4.5,
-    Lemma 4.6 and Proposition 4.7.
+    cell systems, the shifted characteristics, the conditioning families
+    and the canonical measure are shown to exist. The repository has
+    four corrections in all: Lemma 3.4, Corollary 4.5, Lemma 4.6 and
+    Proposition 4.7; this entry compares none of them.
 review:
   status: self-assessed
   notes: >-
     The statements were audited against the paper by Claude Sonnet
     auditors and GPT-6.2 Sol, read back blind from their Lean forms, and
-    reviewed blind and separately by GPT-6.3 Astra and Gemini Carbon High,
-    who both approved all 18 statements and confirmed the four corrections
-    before proof work began; at Igor Kortchemski's request, GPT-6.3 Astra
-    then reviewed and ratified these approvals and the decisions on
-    corrected readings (21 December 2026). An independent Claude Sonnet
-    audit against the published version confirmed the corrections, and a
-    final fidelity review of each entry passed on 22 December 2026. The
-    kernel checks every proof; no human line-by-line review of the proofs
-    is claimed. Checks of this entry: the local Comparator, leanchecker
-    and NanoDa run of comparator/A.json passed on 22 December 2026, on the
-    Lean sources of the first public commit (6202456); CI and Palomar's
-    official full preflight of this entry (pipeline d066dab) passed on
-    6202456 on 22 December 2026. Later commits change documentation only.
+    reviewed blind and separately by GPT-6.3 Astra and Gemini Carbon
+    High, who both approved all 18 statements and confirmed the four
+    corrections before proof work began; at Igor Kortchemski's request,
+    GPT-6.3 Astra then reviewed and ratified these approvals and the
+    decisions on corrected readings (21 December 2026). An independent
+    Claude Sonnet audit against the published version confirmed the
+    corrections, and a final fidelity review of each entry passed on 22
+    December 2026. The kernel checks every proof; no human line-by-line
+    review of the proofs is claimed. Checks of this entry: the local
+    Comparator, leanchecker and NanoDa run of comparator/A.json, CI and
+    Palomar's official full preflight of this entry (pipeline d066dab)
+    passed on 22 December 2026 on the earlier commits 6202456 and
+    2746c0a, when the entry compared 9 declarations, Theorems 1.1 and
+    1.2, Lemmas 3.1 to 3.5 and Corollaries 3.6 and 3.7. The entry was
+    reduced afterwards to the declarations listed in comparator/A.json;
+    the local Comparator run, CI and the Palomar preflight are to be run
+    on this commit.
 alignment:
   namespace: GrowthFragmentationArea
   statements:
@@ -255,41 +185,6 @@ alignment:
       module: GrowthFragmentationArea.Statements.Sections13
       status: proved
       note: 'Local tail and positivity of the density; compared'
-    - source: 'Lemma 3.1'
-      lean: GrowthFragmentationArea.lemma3_1
-      module: GrowthFragmentationArea.Statements.Sections13
-      status: proved
-      note: 'Size-biased law under Q-_1; compared'
-    - source: 'Lemma 3.2'
-      lean: GrowthFragmentationArea.lemma3_2
-      module: GrowthFragmentationArea.Statements.Sections13
-      status: proved
-      note: 'Decomposition at the first passage above x, conditional law stated unnormalised; compared'
-    - source: 'Lemma 3.3'
-      lean: GrowthFragmentationArea.lemma3_3
-      module: GrowthFragmentationArea.Statements.Sections13
-      status: proved
-      note: 'Moment and small-x estimates; compared'
-    - source: 'Lemma 3.4'
-      lean: GrowthFragmentationArea.lemma3_4
-      module: GrowthFragmentationArea.Statements.Sections13
-      status: proved
-      note: 'Discretisation at the supremum; jump at the supremum time included and limit in (ii) asserted (corrected); compared'
-    - source: 'Lemma 3.5'
-      lean: GrowthFragmentationArea.lemma3_5
-      module: GrowthFragmentationArea.Statements.Sections13
-      status: proved
-      note: 'Densities of weighted sums of areas, continuous in x; compared'
-    - source: 'Corollary 3.6'
-      lean: GrowthFragmentationArea.corollary3_6
-      module: GrowthFragmentationArea.Statements.Sections13
-      status: proved
-      note: 'Tail of a(x, r) for finitely many positive terms; compared'
-    - source: 'Corollary 3.7'
-      lean: GrowthFragmentationArea.corollary3_7
-      module: GrowthFragmentationArea.Statements.Sections13
-      status: proved
-      note: 'Lower bound on the tail of a(x, r); compared'
 acknowledgements: >-
   Lean, Mathlib, growth-fragmentation-martingales, random-trees-lean,
   planar-maps-growth-fragmentations, self-similar-markov-chains,

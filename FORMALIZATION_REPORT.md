@@ -18,6 +18,7 @@ display (1)).
 - **Added statements:** two companion statements on the canonical measure $\mathcal N^-_0$ of
   Section 4.3, which the paper uses without stating them: its existence and uniqueness, and the law
   $n^-_0$ of its Eve cell.
+- **Palomar entries:** three, A, B and C, comparing the main results only ([below](#result-correspondence)).
 - **Not formalized:** the remarks (Section 3.4 has no numbered statement).
 - **Lean:** toolchain `leanprover/lean4:v4.35.0`, Mathlib `v4.35.0`, and the public dependencies
   pinned in `lakefile.toml` and listed under [Proofs](#proofs-and-their-relation-to-the-paper).
@@ -26,8 +27,9 @@ display (1)).
 
 Each statement is a proposition `Name : Prop` in a module `GrowthFragmentationArea.Statements.*`
 (`Sections13` or `Section4`), and the theorem `name : Name`, with a lowercase initial, is in
-`GrowthFragmentationArea/Results.lean`. All 18 are proved. "Entry" gives the Palomar entry whose
-Challenge, `GrowthFragmentationAreaChallenge/X.lean`, states the result; C1–C4 refer to the
+`GrowthFragmentationArea/Results.lean`. All 18 are proved. "Palomar entry" gives the entry whose
+Challenge, `GrowthFragmentationAreaChallenge/X.lean`, states the result, and "—" marks a result that
+is proved in the repository but compared in no entry; C1–C4 refer to the
 [corrections](#corrections-to-the-paper), F1–F7 to the [conventions](#form-of-the-statements).
 
 Every statement holds for all characteristics $c$ and reals $\omega_-,\omega_+,\alpha$ satisfying
@@ -39,34 +41,43 @@ exists, and the limit makes it unique. Where `cm` and `cp` appear, they are char
 Laplace exponents $\Phi^-=\kappa(\omega_-+\cdot)$ and $\Phi^+=\kappa(\omega_++\cdot)$ on $[0,\infty)$
 (`IsShiftOf`), and $\eta^\mp$ are Lévy processes with these characteristics.
 
-| Paper | Lean | Module | Entry | Statement and further hypotheses |
+| Paper | Lean | Module | Palomar entry | Statement and further hypotheses |
 | --- | --- | --- | --- | --- |
 | Theorem 1.1 | `theorem1_1` | `Sections13` | A | the law of $\mathcal A$ under $\mathcal P_1$ is a probability measure equal to $a(r)\,dr$, where $a$ is the derivative of its distribution function; $a=0$ on $(-\infty,0]$, $a$ is $C^\infty$ on $(0,\infty)$, and $a^{(n)}\to0$ at $0^+$ and at $\infty$ for every $n$ |
 | Theorem 1.2 | `theorem1_2` | `Sections13` | A | a tail constant $c>0$ exists; for every tail constant $c$, $a(r)/r^{-1-\omega_+/\omega_-}\to c\,\omega_+/\omega_-$; $a(r)>0$ for $r>0$ |
-| Lemma 3.1 | `lemma3_1` | `Sections13` | A | given a driver $\eta$ of `cm` independent of the cell drivers: the area of the system whose Eve cell is the cell process $(\Phi^-,\alpha)$ started from 1 (the law $\mathcal Q^-_1$), and every marked sum $\mathcal A^-=\sum_t\lvert\Delta e^{\eta^-}(t)\rvert^{\omega_-}\mathcal A_t$ with i.i.d. marks distributed as $\mathcal A$ and independent of $\eta^-$, have the law $r\,a(r)\,dr$; $\mathcal Q^-_1(\mathcal A>r)/r^{-\omega_\Delta/\omega_-}\to c\,\omega_+/\omega_\Delta$ |
-| Lemma 3.2 | `lemma3_2` | `Sections13` | A | given marked drivers of `cm` and `cp`, for $x>0$: the law of $\mathcal A^-$ restricted to $\{t^-(x)<\infty\}$ is $\mathbb P(t^-(x)<\infty)$ times the law of $\mathcal A^+(x)+e^{x\omega_-}\mathcal A^-$, the two terms independent, where $\mathcal A^+(x)$ is the marked sum of $\eta^+$ over $[0,t^+(x))$ and $t^\pm(x)$ the first passage time of $\eta^\pm$ above $x$ (F5) |
-| Lemma 3.3 | `lemma3_3` | `Sections13` | A | same setting, $1\le p<\omega_+/\omega_-$: (i) there is $K$ with $\mathbb E[\mathcal A^+(x)^p]\le Kx$ for all small $x>0$; (ii) $R^p\limsup_{x\to0^+}x^{-1}\mathbb P(\mathcal A^+(x)>R-e^{x\omega_-}\mathcal A^-\ge0)\to0$ as $R\to\infty$ |
-| Lemma 3.4 | `lemma3_4` | `Sections13` | A | same setting, with $\varsigma=\sup\eta^-$, $v$ the first time it is reached and $\vec{\mathcal A}=e^{-\omega_-\varsigma}\sum_{t\ge v}\lvert\Delta e^{\eta^-}(t)\rvert^{\omega_-}\mathcal A_t$: (i) $\mathbb P(\mathcal A^->r\mid\varsigma\le x)\to\mathbb P(\vec{\mathcal A}>r)$ as $x\to0^+$, for $r>0$; (ii) for $r>0$, $x^{-1}\mathbb P(\mathcal A^+(x)>r-e^{x\omega_-}\mathcal A^-\ge0)$ has a limit $L$ as $x\to0^+$, and $r\omega_-\cdot r\,a(r)=\omega_\Delta(\mathbb P(\mathcal A^->r)-\mathbb P(\vec{\mathcal A}>r))-L$; (iii) $r^{\omega_\Delta/\omega_-}\mathbb P(\vec{\mathcal A}>r)\to0$ (C1) |
-| Lemma 3.5 | `lemma3_5` | `Sections13` | A | for $x\in\ell^{\omega_-}_+\setminus\{0\}$, the law of $\mathcal A_x=\sum_ix_i^{\omega_-}\mathcal A_i$ ($\mathcal A_i$ i.i.d. copies of $\mathcal A$) equals $a(x,r)\,dr$; $a(x,\cdot)=0$ on $(-\infty,0]$, is continuous on $(0,\infty)$ and tends to $0$ at $0^+$ and at $\infty$; for every $\varepsilon>0$ there is $\delta>0$ with $\sup_{r>0}\lvert a(y,r)-a(x,r)\rvert<\varepsilon$ whenever $y\in\ell^{\omega_-}_+\setminus\{0\}$ and $\sum_i\lvert x_i^{\omega_-}-y_i^{\omega_-}\rvert<\delta$ |
-| Corollary 3.6 | `corollary3_6` | `Sections13` | A | for $x\in\ell^{\omega_-}_+\setminus\{0\}$ with finitely many positive terms, $r^{1+\omega_+/\omega_-}a(x,r)\to c\,(\omega_+/\omega_-)\sum_jx_j^{\omega_+}$ |
-| Corollary 3.7 | `corollary3_7` | `Sections13` | A | for every $x\in\ell^{\omega_-}_+\setminus\{0\}$, $\liminf_{r\to\infty}r^{1+\omega_+/\omega_-}a(x,r)\ge c\,(\omega_+/\omega_-)\sum_jx_j^{\omega_+}$ |
+| Lemma 3.1 | `lemma3_1` | `Sections13` | — | given a driver $\eta$ of `cm` independent of the cell drivers: the area of the system whose Eve cell is the cell process $(\Phi^-,\alpha)$ started from 1 (the law $\mathcal Q^-_1$), and every marked sum $\mathcal A^-=\sum_t\lvert\Delta e^{\eta^-}(t)\rvert^{\omega_-}\mathcal A_t$ with i.i.d. marks distributed as $\mathcal A$ and independent of $\eta^-$, have the law $r\,a(r)\,dr$; $\mathcal Q^-_1(\mathcal A>r)/r^{-\omega_\Delta/\omega_-}\to c\,\omega_+/\omega_\Delta$ |
+| Lemma 3.2 | `lemma3_2` | `Sections13` | — | given marked drivers of `cm` and `cp`, for $x>0$: the law of $\mathcal A^-$ restricted to $\{t^-(x)<\infty\}$ is $\mathbb P(t^-(x)<\infty)$ times the law of $\mathcal A^+(x)+e^{x\omega_-}\mathcal A^-$, the two terms independent, where $\mathcal A^+(x)$ is the marked sum of $\eta^+$ over $[0,t^+(x))$ and $t^\pm(x)$ the first passage time of $\eta^\pm$ above $x$ (F5) |
+| Lemma 3.3 | `lemma3_3` | `Sections13` | — | same setting, $1\le p<\omega_+/\omega_-$: (i) there is $K$ with $\mathbb E[\mathcal A^+(x)^p]\le Kx$ for all small $x>0$; (ii) $R^p\limsup_{x\to0^+}x^{-1}\mathbb P(\mathcal A^+(x)>R-e^{x\omega_-}\mathcal A^-\ge0)\to0$ as $R\to\infty$ |
+| Lemma 3.4 | `lemma3_4` | `Sections13` | — | same setting, with $\varsigma=\sup\eta^-$, $v$ the first time it is reached and $\vec{\mathcal A}=e^{-\omega_-\varsigma}\sum_{t\ge v}\lvert\Delta e^{\eta^-}(t)\rvert^{\omega_-}\mathcal A_t$: (i) $\mathbb P(\mathcal A^->r\mid\varsigma\le x)\to\mathbb P(\vec{\mathcal A}>r)$ as $x\to0^+$, for $r>0$; (ii) for $r>0$, $x^{-1}\mathbb P(\mathcal A^+(x)>r-e^{x\omega_-}\mathcal A^-\ge0)$ has a limit $L$ as $x\to0^+$, and $r\omega_-\cdot r\,a(r)=\omega_\Delta(\mathbb P(\mathcal A^->r)-\mathbb P(\vec{\mathcal A}>r))-L$; (iii) $r^{\omega_\Delta/\omega_-}\mathbb P(\vec{\mathcal A}>r)\to0$ (C1) |
+| Lemma 3.5 | `lemma3_5` | `Sections13` | — | for $x\in\ell^{\omega_-}_+\setminus\{0\}$, the law of $\mathcal A_x=\sum_ix_i^{\omega_-}\mathcal A_i$ ($\mathcal A_i$ i.i.d. copies of $\mathcal A$) equals $a(x,r)\,dr$; $a(x,\cdot)=0$ on $(-\infty,0]$, is continuous on $(0,\infty)$ and tends to $0$ at $0^+$ and at $\infty$; for every $\varepsilon>0$ there is $\delta>0$ with $\sup_{r>0}\lvert a(y,r)-a(x,r)\rvert<\varepsilon$ whenever $y\in\ell^{\omega_-}_+\setminus\{0\}$ and $\sum_i\lvert x_i^{\omega_-}-y_i^{\omega_-}\rvert<\delta$ |
+| Corollary 3.6 | `corollary3_6` | `Sections13` | — | for $x\in\ell^{\omega_-}_+\setminus\{0\}$ with finitely many positive terms, $r^{1+\omega_+/\omega_-}a(x,r)\to c\,(\omega_+/\omega_-)\sum_jx_j^{\omega_+}$ |
+| Corollary 3.7 | `corollary3_7` | `Sections13` | — | for every $x\in\ell^{\omega_-}_+\setminus\{0\}$, $\liminf_{r\to\infty}r^{1+\omega_+/\omega_-}a(x,r)\ge c\,(\omega_+/\omega_-)\sum_jx_j^{\omega_+}$ |
 | Theorem 4.1 | `theorem4_1` | `Section4` | B | for $r>0$, $a(\mathcal B(n),r)$ is adapted to the generation filtration $\mathcal G(n)$, integrable, a martingale, with mean $a(r)$; and $a(r)>0$ |
 | Corollary 4.2 | `corollary4_2` | `Section4` | B | a family $K$ with `IsAreaConditioning` (F3) exists; for every such $K$, $r\mapsto K_r(B)$ is measurable on $(0,\infty)$, and $\mathcal E_1[G(\mathcal X)f(\mathcal A)]=\int_0^\infty K_r(G)f(r)a(r)\,dr$ for all measurable $f:\mathbb R\to[0,\infty]$ and $G\ge0$ |
-| Lemma 4.3 | `lemma4_3` | `Section4` | B | for every $K$ as above, $x,r>0$ and $B\in\mathcal G(n)$: $\mathcal P_x(B\mid\mathcal A=r)=x^{\omega_-}a(rx^{-\omega_-})^{-1}\mathcal E_x[a(\mathcal B(n),r)\mathbf 1_B]$, where $\mathcal P_x(\cdot\mid\mathcal A=r)$ is the image of $K_{rx^{-\omega_-}}$ by $\mathcal X\mapsto\mathcal X^{(x)}$ |
-| Corollary 4.4 | `corollary4_4` | `Section4` | B | for every $K$ as above and measurable $G\ge0$: $\mathcal E_1[G(\mathcal X^{(\mathcal A^{-1/\omega_-})})]=\omega_-\int_0^\infty a(x^{-\omega_-})\,\mathcal E_x[G\mid\mathcal A=1]\,x^{-1-\omega_-}\,dx$ |
+| Lemma 4.3 | `lemma4_3` | `Section4` | — | for every $K$ as above, $x,r>0$ and $B\in\mathcal G(n)$: $\mathcal P_x(B\mid\mathcal A=r)=x^{\omega_-}a(rx^{-\omega_-})^{-1}\mathcal E_x[a(\mathcal B(n),r)\mathbf 1_B]$, where $\mathcal P_x(\cdot\mid\mathcal A=r)$ is the image of $K_{rx^{-\omega_-}}$ by $\mathcal X\mapsto\mathcal X^{(x)}$ |
+| Corollary 4.4 | `corollary4_4` | `Section4` | — | for every $K$ as above and measurable $G\ge0$: $\mathcal E_1[G(\mathcal X^{(\mathcal A^{-1/\omega_-})})]=\omega_-\int_0^\infty a(x^{-\omega_-})\,\mathcal E_x[G\mid\mathcal A=1]\,x^{-1-\omega_-}\,dx$ |
 | Corollary 4.5 | `corollary4_5` | `Section4` | B | for every $K$ as above and $n\ge0$, with $\mathcal M^+(n)=\sum_{\lvert u\rvert=n+1}\mathcal X_u(0)^{\omega_+}$ and $L_r=a(\mathcal B(n),r)/a(r)$: $L_r-\mathcal M^+(n)$ is integrable for $r>0$ and $\mathcal E_1\lvert L_r-\mathcal M^+(n)\rvert\to0$; $\sup_{B\in\mathcal G(n)}\lvert K_r(B)-\mathcal E_1[\mathcal M^+(n)\mathbf 1_B]\rvert\to0$; $K_r(G)\to\mathcal E_1[G\,\mathcal M^+(n)]$ for bounded $\mathcal G(n)$-measurable $G$; $\liminf_rK_r(G)\ge\mathcal E_1[G\,\mathcal M^+(n)]$ for $\mathcal G(n)$-measurable $G\ge0$ (C2) |
 | — | `existsCanonicalMeasure` | `Section4` | C | for $\alpha<0$: a measure satisfying `IsCanonicalMeasure` (F6) exists, and it is unique |
-| — | `canonicalEveMarginal` | `Section4` | C | for $\alpha<0$, every canonical measure $N$, every entrance law $Q^+_0$ from 0 of the cell process $(\Phi^+,\alpha)$, $t>0$ and $B$ in the natural filtration at $t$: $N(\mathcal X_\varnothing\in B,\ \zeta_\varnothing>t)=Q^+_0[X(t)^{-\omega_\Delta}\mathbf 1_B]$, the paper's definition of $n^-_0$ |
-| Lemma 4.6 | `lemma4_6` | `Section4` | C | for $\alpha<0$, every canonical measure $N$ and tail constant $c$: $N(\mathcal A>r)=c\,(\omega_+/\omega_\Delta)\,r^{-\omega_\Delta/\omega_-}$ for $r>0$, with $\mathcal A\in[0,\infty]$ (C3) |
+| — | `canonicalEveMarginal` | `Section4` | — | for $\alpha<0$, every canonical measure $N$, every entrance law $Q^+_0$ from 0 of the cell process $(\Phi^+,\alpha)$, $t>0$ and $B$ in the natural filtration at $t$: $N(\mathcal X_\varnothing\in B,\ \zeta_\varnothing>t)=Q^+_0[X(t)^{-\omega_\Delta}\mathbf 1_B]$, the paper's definition of $n^-_0$ |
+| Lemma 4.6 | `lemma4_6` | `Section4` | — | for $\alpha<0$, every canonical measure $N$ and tail constant $c$: $N(\mathcal A>r)=c\,(\omega_+/\omega_\Delta)\,r^{-\omega_\Delta/\omega_-}$ for $r>0$, with $\mathcal A\in[0,\infty]$ (C3) |
 | Proposition 4.7 | `proposition4_7` | `Section4` | C | for $\alpha<0$, $N$ and $c$ as above, with $N(\cdot\mid\mathcal A=r)$ the image of $(c\,\omega_+/\omega_\Delta)^{-1}N(\cdot\,;\mathcal A>1)$ by $\mathcal X\mapsto\mathcal X^{((r/\mathcal A)^{1/\omega_-})}$: $N(\mathcal A=0)=N(\mathcal A=\infty)=0$; $N(\cdot\mid\mathcal A=r)$ is a probability measure carried by $\{\mathcal A=r\}$, measurable in $r$; $N(B)=c\,(\omega_+/\omega_-)\int_0^\infty N(B\mid\mathcal A=r)\,r^{-1-\omega_\Delta/\omega_-}\,dr$ for measurable $B$ (C4) |
 
-Entry A compares 9 declarations, B 5 and C 4, listed in `comparator/A.json` to `comparator/C.json`.
+The Palomar entries register the main results only, listed in `comparator/A.json` to
+`comparator/C.json`: entry A compares `theorem1_1` and `theorem1_2` (law of the intrinsic area); B
+compares `theorem4_1`, `corollary4_2` and `corollary4_5` (conditioning on the area); C compares
+`existsCanonicalMeasure` and `proposition4_7` (canonical measure). `existsCanonicalMeasure` is kept
+so that Proposition 4.7 is not about a possibly non-existent measure. The other statements, Lemmas
+3.1 to 3.5, 4.3 and 4.6, Corollaries 3.6, 3.7 and 4.4 and `canonicalEveMarginal`, are proved in the
+repository, and the build and the axiom check of the CI cover them.
 
 ## Corrections to the paper
 
 Where a printed statement is false or does not hold as printed, the Lean statement uses a corrected
 form, and the corrected statement is proved in Lean. Four statements are corrected. The evidence
-for each failure is stated; it is not itself proved in Lean.
+for each failure is stated; it is not itself proved in Lean. Corrections C2 and C4 concern
+statements compared in Palomar entries B and C; C1 and C3 concern Lemmas 3.4 and 4.6, which are
+proved in the repository and compared in no entry. The corrected tail of Lemma 4.6 is the constant
+of the normalisation in Proposition 4.7 (compared).
 
 1. **(C1) Lemma 3.4.** Printed: $\vec{\mathcal A}$ is built from the jumps of the post-supremum
    process $\vec\eta$ at times $t>0$, and (ii) is written with a $\limsup$. Lean: the jumps at times
@@ -223,33 +234,41 @@ All dates are 2026.
 - **Freeze and order relative to proof work.** The 18 approved statements, with every definition,
   statement file, Challenge and Comparator configuration, were frozen on 21 December before proof
   work began. Later freeze records added only the helper import of `Results.lean`, the proofs and the
-  public pin of the dependency; every frozen statement and definition is unchanged.
+  public pin of the dependency; every frozen statement and definition is unchanged. Afterwards the
+  Challenges and Comparator configurations were reduced to the main results, removing declarations
+  only; the declarations they keep are unchanged.
 - **Ratification.** At Igor Kortchemski's request, GPT-6.3 Astra reviewed and ratified the
   decisions and the provisional approvals on 21 December.
 - **Seals, corrections and final review.** Claude Sonnet auditors re-audited the proofs of the main
   results as they were completed. An independent Claude Sonnet audit against the published version
-  confirmed the four corrections. A final fidelity review of each entry passed on 22 December.
+  confirmed the four corrections. A final fidelity review of each entry, then larger, passed on 22 December.
 
 The kernel checked every proof. No human line-by-line review of the proofs is claimed.
 
 ## Verification
 
 The [Challenges](#result-correspondence) restate the compared results, and every definition they
-use, importing only Mathlib. Their `sorry`s are deliberate, since a Challenge only states.
+use, importing only Mathlib. Their `sorry`s are deliberate, since a Challenge only states. The
+Palomar entries compare the main results only: A, `theorem1_1` and `theorem1_2`; B, `theorem4_1`,
+`corollary4_2` and `corollary4_5`; C, `existsCanonicalMeasure` and `proposition4_7`.
 
-- **Statements frozen:** on 22 December 2026, on the Lean sources of the first public commit, the
-  frozen files (definitions, statements, `Results.lean`, Challenges and Comparator configurations)
-  were checked byte for byte against the last freeze record.
-- **Axioms:** on 22 December 2026, on the same sources, each of the 18 theorems uses only
-  `propext`, `Classical.choice` and `Quot.sound`.
+The checks below were run on 22 December 2026 on the first public commit, `6202456`, when the
+entries compared more declarations (A 9, B 5, C 4, including the results now marked "—"). The entries were reduced afterwards, so the checks that concern an entry
+are to be run on the current commit; they are listed as such.
+
+- **Statements frozen:** on the sources of the first public commit, the frozen files (definitions,
+  statements, `Results.lean`, Challenges and Comparator configurations) were checked byte for byte
+  against the last freeze record. The reduction of the Challenges and Comparator configurations came
+  after, and removed declarations only.
+- **Axioms:** on the same sources, each of the 18 theorems uses only `propext`, `Classical.choice`
+  and `Quot.sound`. The 18 theorems stay in the library, so the CI checks them on every commit.
 - **Local Comparator:** `scripts/local_compare.py`, run for each configuration, also replays the
-  Solution in `leanchecker` and NanoDa. On 22 December 2026, on the Lean sources of the first
-  public commit, statements and reachable constants match, only permitted axioms are used, and both
-  kernel replays accept the Solution, for all three entries.
-- **CI:** the build and axiom workflow passed on commit `6202456` on 22 December 2026.
+  Solution in `leanchecker` and NanoDa. On the sources of the first public commit, for the earlier
+  entries, statements and reachable constants matched, only permitted axioms were used, and both
+  kernel replays accepted the Solution. To be run on the current commit for the reduced entries.
+- **CI:** the build and axiom workflow passed on commit `6202456`. To be run on the current commit.
 - **Official preflight:** Palomar's full mechanical preflight (`.github/workflows/palomar.yml`,
-  pipeline `d066dab`, mode `full`, profile `palomar-standard-v1`) passed on commit `6202456` on
-  22 December 2026 for each of the three entries ([A](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/50943651528), [B](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/50943664366), [C](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/50943676452)): no errors, Comparator
-  match with only the permitted axioms, con-ron and NanoDa accept. It is the submitter's check,
-  distinct from Palomar's own verification of a submitted commit. Later commits change
-  documentation only.
+  pipeline `d066dab`, mode `full`, profile `palomar-standard-v1`) passed on commit `6202456` for each
+  of the three earlier entries ([A](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/50943651528), [B](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/50943664366), [C](https://github.com/igor-kortchemski/growth-fragmentation-area/actions/runs/50943676452)): no errors, Comparator match with only the permitted
+  axioms, con-ron and NanoDa accept. It is the submitter's check, distinct from Palomar's own
+  verification of a submitted commit. To be run on this commit for the reduced entries.
